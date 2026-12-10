@@ -24,7 +24,7 @@ The logical fix is usually expensive, slow, and already done by every competitor
 Start with a brief in Claude Code. `auto` picks a skill and uses it to answer.
 
 ```text
-/alchemy-marketing:auto Customers keep asking if their booking went through. Write a confirmation message.
+/alma:auto Customers keep asking if their booking went through. Write a confirmation message.
 ```
 
 ```mermaid
@@ -67,14 +67,13 @@ Each skill's body is in English and includes a **日本語の使用例** (Japane
 
 ```
 /plugin marketplace add meikocho1/alchemy-marketing-skills
-/plugin install alchemy-marketing@alchemy-marketing-skills
+/plugin install alma@alchemy-marketing-skills
 ```
 
-**Updating from v1.** Run the following in your terminal, then restart Claude Code. Update saved commands using the [v2 name map](./CHANGELOG.md#200---2026-12-10).
+**Updating from v1 or v2.** Refresh the marketplace in your terminal, then run `/reload-plugins` in Claude Code. The marketplace migrates your enabled plugin to `alma`. In saved commands, replace `/alchemy-marketing:` with `/alma:`. For v1 commands, also update the skill name using the [v2 name map](./CHANGELOG.md#200---2026-12-10).
 
 ```sh
 claude plugin marketplace update alchemy-marketing-skills
-claude plugin update alchemy-marketing@alchemy-marketing-skills
 ```
 
 **Manual installation.** Copy the folders under `skills/` to `~/.claude/skills/` or your project's `.claude/skills/`. Install all eight together to use `/auto`. You can also copy an individual specialist and call it directly, for example `/ux`.
@@ -88,7 +87,7 @@ Claude loads a skill automatically when your request matches its `description`. 
 - _"Why don't people trust us?"_
 - _"The wait-time complaints are killing us."_
 
-You can also invoke a specialist directly, for example `/alchemy-marketing:signal` for a credibility problem.
+You can also invoke a specialist directly, for example `/alma:signal` for a credibility problem.
 
 ## Repository layout
 
