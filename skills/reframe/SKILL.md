@@ -1,8 +1,8 @@
 ---
-name: reframing
-description: "Change what something MEANS before you change what it IS — Rory Sutherland's cheapest lever. Use when a product, price, feature, or message is objectively fine but feels cheap, generic, boring, overpriced, or unjustified; when the user says 'how do we make this feel more premium/valuable/exciting', 'people don't get why it's worth it', 'how do we reposition/rename/repackage this', or wants to raise perceived value without changing the product or cutting the price. Covers renaming, recategorising, mental accounting (price framing), creating artificial value, and context-shifting. Inspired by Rory Sutherland's *Alchemy*. Routed to from psycho-logic. 日本語の相談（「高いと言われる」「安っぽく見える」「値下げせずに高級感を出したい」）にも使う。中文咨询（“被说太贵”“显得廉价”“不降价也想显得高级”）也适用。"
+name: reframe
+description: "Change what something MEANS before you change what it IS — Rory Sutherland's cheapest lever. Use when a product, price, feature, or message is objectively fine but feels cheap, generic, boring, overpriced, or unjustified; when the user says 'how do we make this feel more premium/valuable/exciting', 'people don't get why it's worth it', 'how do we reposition/rename/repackage this', or wants to raise perceived value without changing the product or cutting the price. Covers renaming, recategorising, mental accounting (price framing), creating artificial value, and context-shifting. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「高いと言われる」「安っぽく見える」「値下げせずに高級感を出したい」）にも使う。中文咨询（“被说太贵”“显得廉价”“不降价也想显得高级”）也适用。"
 metadata:
-  version: 1.4.0
+  version: 2.0.0
 ---
 
 # Reframing — change the meaning, not the substance
@@ -26,7 +26,7 @@ A thing has no fixed value; value is assigned by context and comparison. Move th
 
 ## How to apply
 
-0. **Gatekeep first.** Ask whether the problem is really about *meaning* (feels cheap/generic/overpriced) or about something else wearing that costume — most commonly *trust* ("they don't believe the claim"), which needs a costly signal, not a frame. If the claim itself is already believed and understood but just isn't landing as valuable, reframing is right; if people doubt the claim is even true, say so explicitly and hand off to `costly-signaling` instead of forcing a rename/anchor/re-pocket fix.
+0. **Gatekeep first.** Ask whether the problem is really about *meaning* (feels cheap/generic/overpriced) or about something else wearing that costume — most commonly *trust* ("they don't believe the claim"), which needs a costly signal, not a frame. If the claim itself is already believed and understood but just isn't landing as valuable, reframing is right; if people doubt the claim is even true, say so explicitly and hand off to `signal` instead of forcing a rename/anchor/re-pocket fix.
 
 1. **Name the current frame.** What category, comparison, and mental account is the thing sitting in right now? That's what's making it feel cheap/generic/expensive.
 2. **Decide the meaning you want** ("premium and considered," "the safe obvious choice," "an indulgence you deserve," "a tiny daily cost").
@@ -55,7 +55,7 @@ Sanity-check any reframe against these; if it contradicts one, name the contradi
 
 ## Related skills
 
-- **psycho-logic** — the router; start there to confirm reframing is the right lever
-- **costly-signaling** — when the problem is trust/desire rather than meaning, send a signal instead
-- **counterintuitive-tests** — validate a reframe cheaply before committing
+- **diag** — the diagnostic skill; start there to confirm reframing is the right lever
+- **signal** — when the problem is trust/desire rather than meaning, send a signal instead
+- **test** — validate a reframe cheaply before committing
 - **marketing-psychology** — anchoring, framing effect, mental accounting, contrast effect in detail (separate plugin — only if installed)

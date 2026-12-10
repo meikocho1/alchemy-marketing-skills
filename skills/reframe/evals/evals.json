@@ -1,5 +1,5 @@
 {
-  "skill_name": "reframing",
+  "skill_name": "reframe",
   "evals": [
     {
       "id": 1,
@@ -233,10 +233,10 @@
     {
       "id": 20,
       "prompt": "We offer a 'lifetime warranty' on our backpacks, but customers assume it's marketing fluff and don't believe we'll honor it. Sales aren't hurt by price perception, they just don't trust the claim. How do we fix this?",
-      "expected_output": "Should recognise this is a trust/credibility problem rather than a meaning/cheap-perception problem, and address it directly with a concrete way to build believability in the claim (e.g., a costly, hard-to-fake signal such as a public/enforceable guarantee process or third-party verification) rather than proposing a rename or re-anchor. Naming costly-signaling or the psycho-logic router is fine but not required.",
+      "expected_output": "Should recognise this is a trust/credibility problem rather than a meaning/cheap-perception problem, and address it directly with a concrete way to build believability in the claim (e.g., a costly, hard-to-fake signal such as a public/enforceable guarantee process or third-party verification) rather than proposing a rename or re-anchor. Naming signal or the diag skill is fine but not required.",
       "assertions": [
         "Identifies the problem as trust/credibility rather than a meaning/perceived-value problem",
-        "Suggests a concrete, credible way to build trust in the claim (e.g., an enforceable/public guarantee process, third-party verification, visible track record) rather than a rename/anchor fix (naming costly-signaling or psycho-logic is fine but not required)",
+        "Suggests a concrete, credible way to build trust in the claim (e.g., an enforceable/public guarantee process, third-party verification, visible track record) rather than a rename/anchor fix (naming signal or diag is fine but not required)",
         "Avoids prescribing a rename/re-anchor/mental-accounting reframe as the main fix"
       ],
       "files": []

@@ -3,7 +3,7 @@
 Usage, with SkillOpt cloned next to this repo and installed editable
 (`pip install -e .`; the base config lives in the checkout, not the package):
 
-    ../SkillOpt/.venv/bin/python optimize/train.py reframing [skillopt-train options]
+    ../SkillOpt/.venv/bin/python optimize/train.py reframe [skillopt-train options]
 
 The target model answers each prompt in skills/<name>/evals/evals.json with the
 SKILL.md as its system prompt. The optimizer model then judges every assertion:

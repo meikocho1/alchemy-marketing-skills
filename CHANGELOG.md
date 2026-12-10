@@ -3,6 +3,22 @@
 All notable changes to this project are documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-10
+
+Claude Code で `/alchemy-marketing:auto 相談内容` と入力すると、相談に合うスキルを選んで回答します。既存の7スキルは次の名前で直接呼び出せます。
+
+| v1 | v2 | Purpose |
+|---|---|---|
+| `psycho-logic` | `diag` | Diagnose the customer problem |
+| `reframing` | `reframe` | Change how buyers perceive value |
+| `costly-signaling` | `signal` | Build trust with credible commitments |
+| `counterintuitive-tests` | `test` | Test an unconventional idea |
+| `experience-design` | `ux` | Improve the customer journey |
+| `cultural-context` | `culture` | Understand local interpretations |
+| `market-recon` | `recon` | Research current market evidence |
+
+The plugin ID is still `alchemy-marketing@alchemy-marketing-skills`. Update saved slash commands, skill paths and eval tags to use the v2 names. For manual installs, replace the v1 skill folders with the corresponding v2 folders and include `auto` for automatic routing.
+
 ## [1.4.0] - 2026-11-11
 
 `psycho-logic` にリサーチ層への振り分け（Step 0）を追加。`claude plugin eval` でプラグインなしと比べて採点するためのケース生成スクリプトを追加し、中国語の評価を各スキル 2 件追加。

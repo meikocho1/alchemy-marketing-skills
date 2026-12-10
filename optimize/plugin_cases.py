@@ -1,7 +1,7 @@
 """Turn skills/<name>/evals/evals.json into cases for `claude plugin eval`.
 
-    python3 optimize/plugin_cases.py                # every skill except market-recon
-    python3 optimize/plugin_cases.py market-recon   # only the named skills
+    python3 optimize/plugin_cases.py                # every skill except recon
+    python3 optimize/plugin_cases.py recon   # only the named skills
     claude plugin eval . --eval-dir optimize/cases --model sonnet --no-publish
 
 train.py scores one SKILL.md forced in as the system prompt. These cases score
@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -25,7 +24,7 @@ SKILLS = HERE.parent / "skills"
 CASES = HERE / "cases"
 # These skills need web search, which a run only gets when you pass
 # `--allow-tools WebSearch WebFetch`, so their cases are generated only when named.
-NEEDS_WEB = {"market-recon"}
+NEEDS_WEB = {"recon"}
 WEB_MAX_TURNS = 40  # a recon answer takes many searches; the default of 10 cuts it off
 
 
@@ -36,8 +35,8 @@ def language(text: str) -> str:
 
 
 def fired(skills: str) -> dict:
-    # Matches both "reframing" and "alchemy-marketing:reframing".
-    return {"type": "tool_used", "tool": "Skill", "input_match": rf'"skill"\s*:\s*"(?:[\w-]+:)?(?:{skills})"'}
+    # Matches both "reframe" and "alchemy-marketing:reframe".
+    return {"type": "tool_used", "tool": "Skill", "input_match": rf'"skill"\s*:\s*"(?:alchemy-marketing:)?(?:{skills})"'}
 
 
 def main() -> None:
@@ -45,10 +44,11 @@ def main() -> None:
     names = sys.argv[1:] or [n for n in every if n not in NEEDS_WEB]
     if unknown := set(names) - set(every):
         sys.exit(f"unknown skill(s): {', '.join(sorted(unknown))}; choose from {', '.join(every)}")
-    # Clear every skill's cases, not only the ones regenerated, so a skill left
-    # out of this run cannot linger from an earlier one. results/ is kept.
-    for stale in every:
-        shutil.rmtree(CASES / stale, ignore_errors=True)
+    # Renamed skills can leave cases behind too. Remove generated case files
+    # while keeping results/ and any files added alongside a case.
+    for stale in CASES.glob("*/*/case.yaml"):
+        if stale.parent.name.isdecimal() and stale.parent.parent.name != "results":
+            stale.unlink()
     for name in names:
         execution, judge = {"allowed_tools": ["Skill"]}, {}
         if name in NEEDS_WEB:
@@ -70,6 +70,8 @@ def main() -> None:
                     {"name": "fired_any", **fired("|".join(every))},
                 ],
             }
+            if "expected_skill" in e:
+                case["graders"].append({"name": "routed", **fired(e["expected_skill"])})
             path = CASES / name / str(e["id"]) / "case.yaml"
             path.parent.mkdir(parents=True)
             # JSON is valid YAML, so no YAML library is needed.
