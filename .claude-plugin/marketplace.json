@@ -6,11 +6,14 @@
   },
   "metadata": {
     "description": "Rory Sutherland's psycho-logic for marketing, as Claude skills.",
-    "version": "2.0.0"
+    "version": "3.0.0"
+  },
+  "renames": {
+    "alchemy-marketing": "alma"
   },
   "plugins": [
     {
-      "name": "alchemy-marketing",
+      "name": "alma",
       "description": "Rory Sutherland's psycho-logic for marketing and product decisions. Start with auto, diagnose a problem with diag, research a market with culture or recon, or choose a move with reframe, signal, test, or ux.",
       "source": "./"
     }

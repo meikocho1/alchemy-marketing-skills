@@ -24,7 +24,7 @@
 Claude Code では `auto` の後に相談を書くだけで、適切なスキルを選んで回答します。
 
 ```text
-/alchemy-marketing:auto 予約直後に「予約できましたか？」という電話が多い。受付完了メッセージを考えて。
+/alma:auto 予約直後に「予約できましたか？」という電話が多い。受付完了メッセージを考えて。
 ```
 
 ```mermaid
@@ -67,14 +67,13 @@ flowchart LR
 
 ```
 /plugin marketplace add meikocho1/alchemy-marketing-skills
-/plugin install alchemy-marketing@alchemy-marketing-skills
+/plugin install alma@alchemy-marketing-skills
 ```
 
-**v1 から更新する場合**は、ターミナルで次を実行して Claude Code を再起動してください。保存済みのコマンドは[新旧スキル名の対応表](./CHANGELOG.md#200---2026-12-10)に沿って書き換えられます。
+**v1・v2 から更新する場合**は、ターミナルで次を実行し、Claude Code で `/reload-plugins` を実行してください。有効化済みのプラグインは `alma` に引き継がれます。保存済みのコマンドは先頭の `/alchemy-marketing:` を `/alma:` に置き換えてください。v1 から移行する場合は、[対応表](./CHANGELOG.md#200---2026-12-10)に沿ってスキル名も変更してください。
 
 ```sh
 claude plugin marketplace update alchemy-marketing-skills
-claude plugin update alchemy-marketing@alchemy-marketing-skills
 ```
 
 **手動インストール**では、`skills/` 配下のフォルダを `~/.claude/skills/` かプロジェクトの `.claude/skills/` にコピーします。`/auto` を使う場合は8個すべてをコピーしてください。個別にコピーしたスキルは `/ux` のように直接呼び出せます。
@@ -88,7 +87,7 @@ claude plugin update alchemy-marketing@alchemy-marketing-skills
 - _「なぜ信頼されないのか」_
 - _「待ち時間のクレームがひどい」_
 
-信頼性を伝える施策なら `/alchemy-marketing:signal` のように、使いたいスキルを直接指定できます。
+信頼性を伝える施策なら `/alma:signal` のように、使いたいスキルを直接指定できます。
 
 ## リポジトリ構成
 

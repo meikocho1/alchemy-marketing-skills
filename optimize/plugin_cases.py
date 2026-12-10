@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+PLUGIN_NAME = json.loads((HERE.parent / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["name"]
 SKILLS = HERE.parent / "skills"
 CASES = HERE / "cases"
 # These skills need web search, which a run only gets when you pass
@@ -35,8 +36,8 @@ def language(text: str) -> str:
 
 
 def fired(skills: str) -> dict:
-    # Matches both "reframe" and "alchemy-marketing:reframe".
-    return {"type": "tool_used", "tool": "Skill", "input_match": rf'"skill"\s*:\s*"(?:alchemy-marketing:)?(?:{skills})"'}
+    # The Skill tool accepts bare and plugin-qualified names.
+    return {"type": "tool_used", "tool": "Skill", "input_match": rf'"skill"\s*:\s*"(?:{re.escape(PLUGIN_NAME)}:)?(?:{skills})"'}
 
 
 def main() -> None:
@@ -73,7 +74,7 @@ def main() -> None:
             if "expected_skill" in e:
                 case["graders"].append({"name": "routed", **fired(e["expected_skill"])})
             path = CASES / name / str(e["id"]) / "case.yaml"
-            path.parent.mkdir(parents=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             # JSON is valid YAML, so no YAML library is needed.
             path.write_text(json.dumps(case, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"{name}: {len(evals)} cases")

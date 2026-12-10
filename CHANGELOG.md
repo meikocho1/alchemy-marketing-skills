@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-10
+
+The Claude Code plugin is now `alma`. Use `/alma:auto` for automatic routing or call a specialist directly, for example `/alma:ux`. To migrate an existing install, refresh the marketplace and run `/reload-plugins`. Update saved commands to use the new prefix. [日本語の更新手順](./README.ja.md#インストール) · [English instructions](./README.md#install)
+
 ## [2.0.0] - 2026-12-10
 
 Claude Code で `/alchemy-marketing:auto 相談内容` と入力すると、相談に合うスキルを選んで回答します。既存の7スキルは次の名前で直接呼び出せます。

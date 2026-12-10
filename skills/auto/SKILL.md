@@ -2,7 +2,7 @@
 name: auto
 description: "Choose and apply an Alchemy marketing skill when the user wants help deciding which approach fits a marketing or customer-experience brief. Use for requests like 'pick the right Alchemy skill', 『この販促の相談に合う手法を選んで』, or “帮我选个合适的营销方法”."
 metadata:
-  version: 2.0.0
+  version: 3.0.0
 ---
 
 # Auto
@@ -21,7 +21,7 @@ Choose the starting skill by the outcome the user wants.
 | Understand how a particular community might interpret a message | `culture` |
 | Find current, sourced facts about local competitors, prices or buying habits | `recon` |
 
-Invoke the selected skill with the brief, preserving the audience, constraints and requested deliverable. In a plugin installation use its qualified name, e.g. `alchemy-marketing:ux`. For a manual installation use the installed sibling, e.g. `ux`. Follow that skill through to the answer in the user's language. If a real service defect explains the complaint, address the defect directly.
+Invoke the selected skill with the brief, preserving the audience, constraints and requested deliverable. In a plugin installation use its qualified name, e.g. `alma:ux`. For a manual installation use the installed sibling, e.g. `ux`. Follow that skill through to the answer in the user's language. If a real service defect explains the complaint, address the defect directly.
 
 ## 日本語の使用例
 
