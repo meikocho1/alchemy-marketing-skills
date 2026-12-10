@@ -21,19 +21,27 @@ The logical fix is usually expensive, slow, and already done by every competitor
 
 ## The skills
 
+Start with a brief in Claude Code. `auto` picks a skill and uses it to answer.
+
+```text
+/alchemy-marketing:auto Customers keep asking if their booking went through. Write a confirmation message.
+```
+
 ```mermaid
 flowchart LR
-    P([Your problem]) --> PL["psycho-logic<br/>(router)"]
+    A[auto] -->|cause unclear| PL[diag]
+    A -->|specific request| moves
+    A -->|market question| research
     subgraph moves [Four moves]
         direction LR
-        RF[reframing]
-        CS[costly-signaling]
-        CT[counterintuitive-tests]
-        ED[experience-design]
+        RF[reframe]
+        CS[signal]
+        CT[test]
+        ED[ux]
     end
     subgraph research [Research layer]
         direction TB
-        CC[cultural-context] -->|hypotheses| MR[market-recon]
+        CC[culture] -->|hypotheses| MR[recon]
     end
     PL --> moves
     PL -.->|market in question| research
@@ -42,15 +50,16 @@ flowchart LR
 
 | Layer | Skill | What it does |
 |---|---|---|
-| Router | [**psycho-logic**](./skills/psycho-logic/SKILL.md) | Diagnoses a problem in human terms, resists the engineer's reflex to fix the metric, and dispatches to one of the four moves below — through the research layer first when the market itself is in question. **Start here.** |
-| Research | [**cultural-context**](./skills/cultural-context/SKILL.md) | The perception-by-culture lens. Establishes how a specific region or subculture reads a signal — uncertainty avoidance, high/low context, trust locus, taboos — before you send it. |
-| Research | [**market-recon**](./skills/market-recon/SKILL.md) | Live fieldwork. Structured web research in the local language — competitors' signals, price bands, trust sources, taboos — synthesised into a perception profile the four moves consume. |
-| Move | [**reframing**](./skills/reframing/SKILL.md) | Change what something _means_ before changing what it _is_ — the cheapest lever. Renaming, recategorising, price / mental-accounting reframes, manufactured value. |
-| Move | [**costly-signaling**](./skills/costly-signaling/SKILL.md) | Why expensive, wasteful, effortful, or self-deprecating actions build trust and desire. Guarantees, brand spend, price-as-quality, and the Pratfall Effect (the honest flaw). |
-| Move | [**counterintuitive-tests**](./skills/counterintuitive-tests/SKILL.md) | "The opposite of a good idea can be a good idea." Generate ideas that don't sound logical, then validate them with cheap, reversible behavioural experiments — because people don't do what they say. |
-| Move | [**experience-design**](./skills/experience-design/SKILL.md) | Fix the psychologically significant moment, not the logically significant metric. Uncertainty beats delay, occupied time beats idle time, peak-end beats average. |
+| Start here | [**auto**](./skills/auto/SKILL.md) | Chooses a skill from your brief and uses it to produce the requested result. |
+| Diagnosis | [**diag**](./skills/diag/SKILL.md) | Works out what customers perceive and chooses a move. When the market itself is in question, it checks how local buyers read the signal first. |
+| Research | [**culture**](./skills/culture/SKILL.md) | The perception-by-culture lens. Establishes how a specific region or subculture reads a signal — uncertainty avoidance, high/low context, trust locus, taboos — before you send it. |
+| Research | [**recon**](./skills/recon/SKILL.md) | Live fieldwork. Structured web research in the local language — competitors' signals, price bands, trust sources, taboos — synthesised into a perception profile the four moves consume. |
+| Move | [**reframe**](./skills/reframe/SKILL.md) | Change what something _means_ before changing what it _is_ — the cheapest lever. Renaming, recategorising, price / mental-accounting reframes, manufactured value. |
+| Move | [**signal**](./skills/signal/SKILL.md) | Why expensive, wasteful, effortful, or self-deprecating actions build trust and desire. Guarantees, brand spend, price-as-quality, and the Pratfall Effect (the honest flaw). |
+| Move | [**test**](./skills/test/SKILL.md) | "The opposite of a good idea can be a good idea." Generate ideas that don't sound logical, then validate them with cheap, reversible behavioural experiments — because people don't do what they say. |
+| Move | [**ux**](./skills/ux/SKILL.md) | Fix the psychologically significant moment, not the logically significant metric. Uncertainty beats delay, occupied time beats idle time, peak-end beats average. |
 
-Each skill's body is in English and includes a **日本語の使用例** (Japanese usage examples) section. Skill descriptions carry Japanese and Chinese trigger phrases, so prompts in all three languages fire the right skill. Each skill also cross-checks its advice against the wider canon (Kahneman, Cialdini, Byron Sharp, Maister, …) and web-searches the named theory or case when you ask for evidence.
+Each skill's body is in English and includes a **日本語の使用例** (Japanese usage examples) section. Skill descriptions carry Japanese and Chinese trigger phrases, so prompts in all three languages fire the right skill. The seven specialist skills cross-check their advice against the wider canon (Kahneman, Cialdini, Byron Sharp, Maister, …) and web-searches the named theory or case when you ask for evidence.
 
 ## Install
 
@@ -61,7 +70,14 @@ Each skill's body is in English and includes a **日本語の使用例** (Japane
 /plugin install alchemy-marketing@alchemy-marketing-skills
 ```
 
-**Manually** — copy any folder under `skills/` into your `~/.claude/skills/` (or a project's `.claude/skills/`). Each skill is a self-contained `SKILL.md`.
+**Updating from v1.** Run the following in your terminal, then restart Claude Code. Update saved commands using the [v2 name map](./CHANGELOG.md#200---2026-12-10).
+
+```sh
+claude plugin marketplace update alchemy-marketing-skills
+claude plugin update alchemy-marketing@alchemy-marketing-skills
+```
+
+**Manual installation.** Copy the folders under `skills/` to `~/.claude/skills/` or your project's `.claude/skills/`. Install all eight together to use `/auto`. You can also copy an individual specialist and call it directly, for example `/ux`.
 
 ## How it works
 
@@ -72,13 +88,13 @@ Claude loads a skill automatically when your request matches its `description`. 
 - _"Why don't people trust us?"_
 - _"The wait-time complaints are killing us."_
 
-**psycho-logic** is the entry point and routes to the others.
+You can also invoke a specialist directly, for example `/alchemy-marketing:signal` for a credibility problem.
 
 ## Repository layout
 
 ```
 .claude-plugin/    plugin.json and marketplace.json (plugin + marketplace manifests)
-skills/<name>/     SKILL.md, plus evals/evals.json (22–23 eval cases per skill, in English, Japanese and Chinese)
+skills/<name>/     SKILL.md and evals/evals.json with English, Japanese and Chinese cases
 optimize/          Scoring: plugin_cases.py for `claude plugin eval`; train.py and config.yaml for SkillOpt
 assets/            icon.svg
 ```
@@ -93,25 +109,28 @@ Two harnesses read the same `skills/<name>/evals/evals.json`.
 
 ```
 python3 optimize/plugin_cases.py                                 # writes optimize/cases/ (gitignored)
-claude plugin eval . --eval-dir optimize/cases --model sonnet    # every skill except market-recon
-claude plugin eval . --eval-dir optimize/cases --tag reframing   # one skill; the tags en / ja / zh select a prompt language
+claude plugin eval . --eval-dir optimize/cases --model sonnet    # every skill except recon
+claude plugin eval . --eval-dir optimize/cases --tag reframe     # one skill; the tags en / ja / zh select a prompt language
 ```
 
 - `Δ` is the score with the plugin minus the score without it. A case that scores the same in both arms is not measuring the skill.
 - `fired` and `fired_any` are unscored. They report whether the case's own skill, or any skill of this plugin, was loaded.
+- For an `auto` case with a known destination, `routed` reports whether that specialist was loaded.
 - By default each case runs three times per arm, so a full pass is about 800 agent runs. Bound it with `--runs 1`, `--tag` or `--max-cost-usd`.
-- `market-recon` needs web search, so it is left out unless you name it: run `python3 optimize/plugin_cases.py market-recon`, then add `--tag market-recon --allow-tools WebSearch WebFetch` to the eval command.
+- `recon` needs web search, so it is left out unless you name it: run `python3 optimize/plugin_cases.py recon`, then add `--tag recon --allow-tools WebSearch WebFetch` to the eval command.
 
 ### One skill at a time — SkillOpt
+
+`auto` calls other installed skills. Use the plugin eval above to measure its routing.
 
 `optimize/train.py` scores or trains one skill against its `evals/evals.json` with [SkillOpt](https://github.com/microsoft/SkillOpt), with that `SKILL.md` forced in as the system prompt, using your local Claude Code login (`claude -p`). Clone SkillOpt next to this repo and install it editable into `../SkillOpt/.venv` (`pip install -e .` — the base config lives in the checkout), then:
 
 ```
-../SkillOpt/.venv/bin/python optimize/train.py reframing --eval   # score the current SKILL.md on all of its evals
-../SkillOpt/.venv/bin/python optimize/train.py reframing          # train; best_skill.md lands in optimize/runs/reframing/<timestamp>/
+../SkillOpt/.venv/bin/python optimize/train.py reframe --eval   # score the current SKILL.md on all of its evals
+../SkillOpt/.venv/bin/python optimize/train.py reframe          # train; best_skill.md lands in optimize/runs/reframe/<timestamp>/
 ```
 
-Each run makes a few hundred model calls. Measured at 20 evals per skill, scores moved by about ±0.03 (soft) between identical runs, so treat `best_skill.md` as a proposal to review, not a drop-in replacement. `market-recon` needs web search, which this harness does not allow, so its scores here are not meaningful; score it with `claude plugin eval` instead.
+Each run makes a few hundred model calls. Measured at 20 evals per skill, scores moved by about ±0.03 (soft) between identical runs, so treat `best_skill.md` as a proposal to review, not a drop-in replacement. `recon` needs web search, which this harness does not allow, so its scores here are not meaningful; score it with `claude plugin eval` instead.
 
 ## Credit & disclaimer
 

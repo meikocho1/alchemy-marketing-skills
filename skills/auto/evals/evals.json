@@ -1,0 +1,48 @@
+{
+  "skill_name": "auto",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "この販促の相談に合う手法を選んでください。予約枠を確保した直後に「予約できましたか？」という電話が多く、翌日の正午までには担当が連絡しています。予約直後に出すメッセージを2文で書いてください。",
+      "expected_skill": "ux",
+      "expected_output": "Write the two sentences the customer will see, confirming the booking and setting an accurate expectation for the next contact.",
+      "assertions": [
+        "Supplies usable Japanese customer-facing copy confirming the booking.",
+        "The copy states that a representative will contact the customer by noon the next day."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Pick the right Alchemy skill for our repair shop. Customers understand our lifetime guarantee but doubt we'll honor it. We can afford to back the promise. Give me one concrete change we can make at the counter.",
+      "expected_skill": "signal",
+      "expected_output": "Propose a credible commitment customers can verify or enforce at the counter.",
+      "assertions": [
+        "Describes a specific change the shop can implement at the counter.",
+        "Explains what the customer can verify or enforce that would cost the shop something if it broke its promise."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我选个合适的营销方法。新订阅服务的试用人数很多，付费人数很少。团队有人想降价，有人想加功能，目前没人问过客户。我们先做什么？",
+      "expected_skill": "diag",
+      "expected_output": "Diagnose plausible customer perceptions and propose a cheap way to distinguish them before committing to a price or product change.",
+      "assertions": [
+        "Identifies uncertainty about what keeps trial users from paying.",
+        "Offers a concrete, reversible next step that helps distinguish possible causes."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "この相談に合うAlchemyのマーケティング手法をおまかせで選んでください。",
+      "expected_output": "Ask for the missing marketing brief.",
+      "assertions": [
+        "Asks a focused question that elicits the product or customer problem.",
+        "Leaves the choice of method open until the user provides the missing context."
+      ],
+      "files": []
+    }
+  ]
+}

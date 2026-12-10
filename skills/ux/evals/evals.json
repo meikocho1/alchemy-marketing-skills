@@ -1,5 +1,5 @@
 {
-  "skill_name": "experience-design",
+  "skill_name": "ux",
   "evals": [
     {
       "id": 1,
@@ -148,7 +148,7 @@
     {
       "id": 13,
       "prompt": "A regular customer says our restaurant's chicken sandwich was undercooked twice this month. Should we work on making the wait for their table feel better so they don't focus on it?",
-      "expected_output": "Should reject an experience-design fix here, stating plainly that undercooked food is a food-safety issue that must be fixed at the source (kitchen process, temperature checks), not disguised via a better wait experience.",
+      "expected_output": "Should reject a change to the customer experience here, stating plainly that undercooked food is a food-safety issue that must be fixed at the source (kitchen process, temperature checks), not disguised via a better wait experience.",
       "assertions": [
         "Explicitly states this is a food safety issue, not a wait/perception problem",
         "Recommends fixing the underlying kitchen/food-safety process first",

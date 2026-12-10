@@ -1,14 +1,14 @@
 {
-  "skill_name": "psycho-logic",
+  "skill_name": "diag",
   "evals": [
     {
       "id": 1,
       "prompt": "Our SaaS is genuinely good but conversions are flat. Everyone says we should cut the price or add more features. What should we do?",
-      "expected_output": "Should restate the problem in human terms rather than as a price/feature metric. Should name the 'logical' fix (cut price / add features) and flag it as the expensive, saturated, competitor-default path. Should stay in the psychology lever and route to a specific sub-skill (reframing if the value isn't understood, costly-signaling if trust is the issue, counterintuitive-tests to validate). Should resist immediately recommending a discount. Should reference the idea that the perception is cheaper to change than the substance.",
+      "expected_output": "Should restate the problem in human terms rather than as a price/feature metric. Should name the 'logical' fix (cut price / add features) and flag it as the expensive, saturated, competitor-default path. Should stay in the psychology lever and route to a specific sub-skill (reframe if the value isn't understood, signal if trust is the issue, test to validate). Should resist immediately recommending a discount. Should reference the idea that the perception is cheaper to change than the substance.",
       "assertions": [
         "Reframes the problem in human/perceptual terms",
         "Identifies the logical fix and treats it as a trap, not the answer",
-        "Diagnoses a specific psychological cause (meaning, trust, or saturation) and applies or names the matching move (reframing / costly-signaling / counterintuitive-tests) — naming the skill is fine but not required",
+        "Diagnoses a specific psychological cause (meaning, trust, or saturation) and applies or names the matching move (reframe / signal / test) — naming the skill is fine but not required",
         "Does not default to cutting price or adding features",
         "References psycho-logic principles (perception over metric)"
       ],
@@ -17,11 +17,11 @@
     {
       "id": 2,
       "prompt": "how do we make people actually want this? it doesn't make sense but our weird competitor is winning",
-      "expected_output": "Should answer the casual phrasing substantively rather than ask for a formal restatement. Should invoke 'the opposite of a good idea can be a good idea' and 'doesn't have to make sense to work.' Should diagnose in human terms and route — likely to counterintuitive-tests and/or costly-signaling. Should encourage a cheap behavioural test over reasoning about it.",
+      "expected_output": "Should answer the casual phrasing substantively rather than ask for a formal restatement. Should invoke 'the opposite of a good idea can be a good idea' and 'doesn't have to make sense to work.' Should diagnose in human terms and route — likely to test and/or signal. Should encourage a cheap behavioural test over reasoning about it.",
       "assertions": [
         "Takes the casually worded, 'it doesn't make sense' request at face value and answers it substantively, rather than only asking the user to restate it",
         "Invokes the core thesis (opposite of a good idea / doesn't have to make sense)",
-        "Diagnoses a specific psychological cause (e.g., saturation, distrust) and applies or names the matching move (counterintuitive-tests and/or costly-signaling) — naming the skill is fine but not required",
+        "Diagnoses a specific psychological cause (e.g., saturation, distrust) and applies or names the matching move (test and/or signal) — naming the skill is fine but not required",
         "Favors a cheap behavioural test over pure reasoning"
       ],
       "files": []
@@ -29,7 +29,7 @@
     {
       "id": 3,
       "prompt": "We sell artisanal olive oil in glass bottles that cost us $4 to produce. Retailers keep telling us we need to drop the price to $8 to compete with supermarket brands at $5. Margins would be terrible. Any other options?",
-      "expected_output": "Should reframe the complaint as a perceived-value problem ('feels no different from supermarket oil') rather than a raw price gap, flag discounting to $8 as the expensive, competitor-default trap, and route to reframing (rename/recategorise, re-anchor the comparison, or shift the mental account) to raise perceived value without cutting price.",
+      "expected_output": "Should reframe the complaint as a perceived-value problem ('feels no different from supermarket oil') rather than a raw price gap, flag discounting to $8 as the expensive, competitor-default trap, and route to reframe (rename/recategorise, re-anchor the comparison, or shift the mental account) to raise perceived value without cutting price.",
       "assertions": [
         "Restates the problem as perceived value/meaning rather than a straight price gap",
         "Flags matching the supermarket price by discounting as the expensive, saturated default move",
@@ -42,7 +42,7 @@
     {
       "id": 4,
       "prompt": "うちのハンドメイド石鹸、品質はいいのに『安っぽい』と言われます。値下げせずに高級感を出すにはどうすればいいですか？",
-      "expected_output": "Should trigger on the Japanese phrasing about looking cheap, reframe it as a meaning/perception problem rather than a quality or price problem, flag discounting as the trap, and route to reframing (renaming, re-anchoring, or repackaging) to raise perceived value.",
+      "expected_output": "Should trigger on the Japanese phrasing about looking cheap, reframe it as a meaning/perception problem rather than a quality or price problem, flag discounting as the trap, and route to reframe (renaming, re-anchoring, or repackaging) to raise perceived value.",
       "assertions": [
         "Recognizes the Japanese request as a perception-of-cheapness problem, not an actual quality problem",
         "Flags discounting as the expensive/default trap and avoids recommending it",
@@ -54,11 +54,11 @@
     {
       "id": 5,
       "prompt": "our warranty is basically free to offer (no one ever claims it) so should we just advertise it quietly to save on marketing?",
-      "expected_output": "Should recognize the warranty and marketing spend as costly signals whose value comes from being visible and costly, warn that advertising 'quietly' undercuts the trust signal, and route to costly-signaling.",
+      "expected_output": "Should recognize the warranty and marketing spend as costly signals whose value comes from being visible and costly, warn that advertising 'quietly' undercuts the trust signal, and route to signal.",
       "assertions": [
         "Identifies the warranty/advertising spend as a costly signal rather than just a cost line item",
         "Warns that minimizing visibility undercuts the signal's value to customers",
-        "Diagnoses this as a trust/signaling problem and applies or names costly-signaling (e.g., treating visible spend on the warranty as a trust signal) — naming the skill is fine but not required",
+        "Diagnoses this as a trust/signaling problem and applies or names signal (e.g., treating visible spend on the warranty as a trust signal) — naming the skill is fine but not required",
         "Does not simply endorse quietly cutting marketing spend to save money"
       ],
       "files": []
@@ -66,10 +66,10 @@
     {
       "id": 6,
       "prompt": "小さな税理士事務所を経営しています。実力はあるのに『大丈夫かな』と不安がられて契約に至りません。安心してもらうにはどうすれば？",
-      "expected_output": "Should diagnose the issue as customers lacking trust/credibility rather than a competence problem, and route to costly-signaling (e.g., visible guarantees, over-delivery, honest costly commitments) to build trust.",
+      "expected_output": "Should diagnose the issue as customers lacking trust/credibility rather than a competence problem, and route to signal (e.g., visible guarantees, over-delivery, honest costly commitments) to build trust.",
       "assertions": [
         "Diagnoses the problem as a trust/credibility issue rather than an actual competence issue",
-        "Diagnoses this as a trust/credibility problem and applies or names costly-signaling — naming the skill is fine but not required",
+        "Diagnoses this as a trust/credibility problem and applies or names signal — naming the skill is fine but not required",
         "Suggests a costly, hard-to-fake signal (e.g., guarantee, visible commitment, over-delivery) rather than just claims or slogans",
         "Notes any signal proposed must be honest, not a bluff"
       ],
@@ -78,11 +78,11 @@
     {
       "id": 7,
       "prompt": "We've tried every 'best practice' checkout flow our competitors use and conversion is still mediocre. Focus groups love our new design. What next?",
-      "expected_output": "Should note that saturated best-practice paths converge with competitors and that focus-group opinions are unreliable, invoke the idea that the opposite of a good idea can also work, and route to counterintuitive-tests with a proposal to run a small reversible behavioural experiment rather than trust the focus group's stated preference.",
+      "expected_output": "Should note that saturated best-practice paths converge with competitors and that focus-group opinions are unreliable, invoke the idea that the opposite of a good idea can also work, and route to test with a proposal to run a small reversible behavioural experiment rather than trust the focus group's stated preference.",
       "assertions": [
         "Notes that following the same best practices as competitors has become a saturated/exhausted path",
         "Flags that focus-group/stated opinions should not be trusted over observed behaviour",
-        "Diagnoses this as a saturated-best-practice / unreliable-stated-preference problem and applies or names counterintuitive-tests (e.g., inverting the obvious and testing behaviourally) — naming the skill is fine but not required",
+        "Diagnoses this as a saturated-best-practice / unreliable-stated-preference problem and applies or names test (e.g., inverting the obvious and testing behaviourally) — naming the skill is fine but not required",
         "Proposes a cheap, reversible behavioural experiment rather than more surveys or focus groups"
       ],
       "files": []
@@ -90,10 +90,10 @@
     {
       "id": 8,
       "prompt": "アンケートでは新しいパッケージが好評なのに、実際の売上には全然つながっていません。次に何をすべきですか？",
-      "expected_output": "Should flag that survey/stated preference results are unreliable and diverge from actual behaviour, invoke the idea that the obvious/liked answer isn't necessarily the working one, and route to counterintuitive-tests, recommending a small reversible real-world test over more surveys.",
+      "expected_output": "Should flag that survey/stated preference results are unreliable and diverge from actual behaviour, invoke the idea that the obvious/liked answer isn't necessarily the working one, and route to test, recommending a small reversible real-world test over more surveys.",
       "assertions": [
         "Flags that survey/stated preference is unreliable and can diverge from actual purchasing behaviour",
-        "Diagnoses this as an unreliable-stated-preference problem and applies or names counterintuitive-tests — naming the skill is fine but not required",
+        "Diagnoses this as an unreliable-stated-preference problem and applies or names test — naming the skill is fine but not required",
         "Recommends a cheap, reversible real-world behavioural test rather than another survey",
         "Does not treat the positive survey result as sufficient evidence on its own"
       ],
@@ -102,11 +102,11 @@
     {
       "id": 9,
       "prompt": "Patients in our clinic's waiting room are filing complaints even though our average wait time (12 minutes) is actually shorter than most clinics in the area. Should we hire more staff?",
-      "expected_output": "Should reframe the complaint in human terms as anxiety/uncertainty and idle waiting rather than the raw average wait metric, flag hiring more staff as the expensive default fix, and route to experience-design (e.g., visible queue position, occupied waiting, peak-end considerations) instead.",
+      "expected_output": "Should reframe the complaint in human terms as anxiety/uncertainty and idle waiting rather than the raw average wait metric, flag hiring more staff as the expensive default fix, and route to ux (e.g., visible queue position, occupied waiting, peak-end considerations) instead.",
       "assertions": [
         "Reframes the complaints in terms of the felt experience (uncertainty, idle waiting, anxiety) rather than the average wait-time metric",
         "Flags hiring more staff as the expensive, logical-default fix rather than the recommended solution",
-        "Diagnoses this as a felt-experience (uncertainty/idle-time) problem and applies or names experience-design (e.g., visible queue status, occupying the wait) — naming the skill is fine but not required",
+        "Diagnoses this as a felt-experience (uncertainty/idle-time) problem and applies or names ux (e.g., visible queue status, occupying the wait) — naming the skill is fine but not required",
         "Suggests addressing uncertainty or idle time (e.g., visible status, occupation) rather than only shortening the number"
       ],
       "files": []
@@ -114,11 +114,11 @@
     {
       "id": 10,
       "prompt": "受付窓口で『待たされている』というクレームが多いです。実は他店より待ち時間自体は短いのですが、人員を増員したほうがいいでしょうか？",
-      "expected_output": "Should reframe the complaints as being about uncertainty/idle waiting rather than the objectively short wait-time metric, flag hiring more staff as the expensive default, and route to experience-design (e.g., visible progress, occupying the wait) instead of simply increasing headcount.",
+      "expected_output": "Should reframe the complaints as being about uncertainty/idle waiting rather than the objectively short wait-time metric, flag hiring more staff as the expensive default, and route to ux (e.g., visible progress, occupying the wait) instead of simply increasing headcount.",
       "assertions": [
         "Reframes the problem as the felt experience of waiting (uncertainty/idle time) rather than the actual wait-time metric",
         "Flags increasing headcount as the expensive default fix rather than endorsing it outright",
-        "Diagnoses this as a felt-experience (uncertainty/idle-time) problem and applies or names experience-design — naming the skill is fine but not required",
+        "Diagnoses this as a felt-experience (uncertainty/idle-time) problem and applies or names ux — naming the skill is fine but not required",
         "Proposes a way to reduce uncertainty or occupy the waiting time"
       ],
       "files": []
@@ -126,11 +126,11 @@
     {
       "id": 11,
       "prompt": "Our boutique fitness studio wants to raise our monthly membership price by 40% without losing members. We're already the best-reviewed studio in town but people still call us 'just a gym.'",
-      "expected_output": "Should reframe the 'just a gym' perception as a category/meaning problem (route to reframing) and note that the price increase itself can act as a costly, trust-building signal of quality (route to costly-signaling), combining both moves rather than treating the price hike as purely a revenue decision.",
+      "expected_output": "Should reframe the 'just a gym' perception as a category/meaning problem (route to reframe) and note that the price increase itself can act as a costly, trust-building signal of quality (route to signal), combining both moves rather than treating the price hike as purely a revenue decision.",
       "assertions": [
         "Diagnoses the 'just a gym' complaint as a category/meaning problem, not a facilities/quality problem",
         "Diagnoses this as a category/meaning problem and applies or names reframing (recategorising or re-anchoring what the studio competes against) — naming the skill is fine but not required",
-        "Also applies or names costly-signaling, noting the price increase itself can function as a quality/trust signal — naming the skill is fine but not required",
+        "Also applies or names signal, noting the price increase itself can function as a quality/trust signal — naming the skill is fine but not required",
         "Combines both moves rather than treating this as a single-lever pricing decision"
       ],
       "files": []
@@ -138,11 +138,11 @@
     {
       "id": 12,
       "prompt": "Passengers on our budget airline complain the boarding process feels chaotic and untrustworthy, even though our on-time rate is actually good. What's the cheap fix?",
-      "expected_output": "Should reframe the complaint as a felt-experience problem (uncertainty/chaos during boarding) rather than the on-time metric, route to experience-design for the boarding moment itself, and also flag a costly-signaling angle (e.g., a visible, hard-to-fake commitment to order/reliability) to address the trust gap.",
+      "expected_output": "Should reframe the complaint as a felt-experience problem (uncertainty/chaos during boarding) rather than the on-time metric, route to ux for the boarding moment itself, and also flag a signal angle (e.g., a visible, hard-to-fake commitment to order/reliability) to address the trust gap.",
       "assertions": [
         "Reframes the complaint as the felt experience of chaos/uncertainty during boarding rather than the on-time performance metric",
-        "Diagnoses this as a felt-experience (chaos/uncertainty) problem and applies or names experience-design for the boarding moment — naming the skill is fine but not required",
-        "Also applies or names a costly-signaling angle for the trust/credibility gap (e.g., a visible, hard-to-fake commitment to order) — naming the skill is fine but not required",
+        "Diagnoses this as a felt-experience (chaos/uncertainty) problem and applies or names ux for the boarding moment — naming the skill is fine but not required",
+        "Also applies or names a signal angle for the trust/credibility gap (e.g., a visible, hard-to-fake commitment to order) — naming the skill is fine but not required",
         "Does not recommend spending on improving the on-time rate as the primary fix"
       ],
       "files": []
@@ -150,10 +150,10 @@
     {
       "id": 13,
       "prompt": "Every skincare brand in our category does minimalist white packaging and 'clean' claims. We look identical to five competitors. Ideas?",
-      "expected_output": "Should note the minimalist approach is a saturated, converged best-practice with no differentiation left, invoke the idea that the counterintuitive/opposite move may be the real opportunity, route to counterintuitive-tests for generating and cheaply testing an unconventional idea, and also route to reframing for recategorising the brand outside the saturated comparison set.",
+      "expected_output": "Should note the minimalist approach is a saturated, converged best-practice with no differentiation left, invoke the idea that the counterintuitive/opposite move may be the real opportunity, route to test for generating and cheaply testing an unconventional idea, and also route to reframe for recategorising the brand outside the saturated comparison set.",
       "assertions": [
         "Notes the current minimalist/clean approach is a saturated, converged best practice shared with competitors",
-        "Diagnoses this as a saturated-best-practice problem and applies or names counterintuitive-tests by proposing a deliberately unconventional idea to try — naming the skill is fine but not required",
+        "Diagnoses this as a saturated-best-practice problem and applies or names test by proposing a deliberately unconventional idea to try — naming the skill is fine but not required",
         "Also applies or names reframing by proposing a different category or comparison set — naming the skill is fine but not required",
         "Recommends validating any idea with a cheap, reversible test rather than committing based on reasoning alone"
       ],
@@ -162,7 +162,7 @@
     {
       "id": 14,
       "prompt": "Our fintech app charges a $3 monthly fee and users churn the moment they see it on their statement, even though it's cheaper than a coffee.",
-      "expected_output": "Should reframe the churn as a mental-accounting/framing problem (the fee feels unjustified in the 'banking fee' account) rather than an actual price problem, flag lowering or removing the fee as the expensive default, and route to reframing (re-anchoring the comparison or reframing the cost's mental account).",
+      "expected_output": "Should reframe the churn as a mental-accounting/framing problem (the fee feels unjustified in the 'banking fee' account) rather than an actual price problem, flag lowering or removing the fee as the expensive default, and route to reframe (re-anchoring the comparison or reframing the cost's mental account).",
       "assertions": [
         "Diagnoses the churn as a framing/mental-accounting problem rather than the fee being objectively too high",
         "Flags lowering or removing the fee as the expensive default response",
@@ -174,10 +174,10 @@
     {
       "id": 15,
       "prompt": "our premium tequila sells better when we raise the price. should we just keep raising it forever?",
-      "expected_output": "Should confirm this is the Veblen-good/price-as-quality-signal pattern from costly-signaling, but caution that the signal must remain honest and grounded in real quality, not push indefinite price increases without limit.",
+      "expected_output": "Should confirm this is the Veblen-good/price-as-quality-signal pattern from signal, but caution that the signal must remain honest and grounded in real quality, not push indefinite price increases without limit.",
       "assertions": [
         "Identifies the pattern as price-as-quality-signal / Veblen good behaviour",
-        "Diagnoses this as a price-as-quality-signal problem and applies or names costly-signaling — naming the skill is fine but not required",
+        "Diagnoses this as a price-as-quality-signal problem and applies or names signal — naming the skill is fine but not required",
         "Does not simply endorse raising the price indefinitely without qualification",
         "Notes the signal must stay honest/grounded in real value, not become a pure bluff"
       ],
@@ -186,11 +186,11 @@
     {
       "id": 16,
       "prompt": "Need a genuinely different angle for our energy drink launch — every competitor does 'extreme sports + big can + bold flavor.' A weird startup with a tiny ugly can is somehow outselling everyone.",
-      "expected_output": "Should note the identical competitor approach is saturated and that the weird competitor's ugly-can approach may itself be the working (if illogical) signal, invoke 'the opposite of a good idea can be a good idea,' and route to counterintuitive-tests, proposing a deliberately unconventional idea validated with a cheap test rather than a bigger/bolder version of the same approach.",
+      "expected_output": "Should note the identical competitor approach is saturated and that the weird competitor's ugly-can approach may itself be the working (if illogical) signal, invoke 'the opposite of a good idea can be a good idea,' and route to test, proposing a deliberately unconventional idea validated with a cheap test rather than a bigger/bolder version of the same approach.",
       "assertions": [
         "Notes the standard 'extreme sports + bold' approach is saturated/converged among competitors",
         "Invokes the idea that the illogical or 'wrong-looking' choice (the ugly can) can itself be a working signal",
-        "Diagnoses this as a saturated-best-practice problem and applies or names counterintuitive-tests by proposing to test a deliberately unconventional idea — naming the skill is fine but not required",
+        "Diagnoses this as a saturated-best-practice problem and applies or names test by proposing to test a deliberately unconventional idea — naming the skill is fine but not required",
         "Proposes testing a deliberately unconventional idea rather than out-bidding competitors on the same formula"
       ],
       "files": []
@@ -198,10 +198,10 @@
     {
       "id": 17,
       "prompt": "Our onboarding flow for the app has all the necessary steps and isn't objectively slow, but drop-off is high around step 3 where we ask for payment details.",
-      "expected_output": "Should reframe the drop-off as anxiety/uncertainty at a specific felt moment rather than the flow's objective length, route to experience-design, and suggest addressing the felt uncertainty at that step (e.g., clarity, reassurance, reducing the sense of risk) rather than simply shortening the flow.",
+      "expected_output": "Should reframe the drop-off as anxiety/uncertainty at a specific felt moment rather than the flow's objective length, route to ux, and suggest addressing the felt uncertainty at that step (e.g., clarity, reassurance, reducing the sense of risk) rather than simply shortening the flow.",
       "assertions": [
         "Reframes the drop-off as anxiety/uncertainty at a specific moment rather than the flow's overall length or step count",
-        "Diagnoses this as a felt-experience (anxiety/uncertainty at a specific moment) problem and applies or names experience-design — naming the skill is fine but not required",
+        "Diagnoses this as a felt-experience (anxiety/uncertainty at a specific moment) problem and applies or names ux — naming the skill is fine but not required",
         "Proposes addressing the felt uncertainty/anxiety at that step rather than just removing or shortening steps",
         "Does not treat this purely as a UX-copy or feature-count problem"
       ],
@@ -213,7 +213,7 @@
       "expected_output": "Should recognize this is a real technical/logistics defect (a data and algorithm problem), not a perception issue, and should not force a psychological reframe or route to a psycho-logic sub-skill; it should say psychology isn't the right lever here and point back to the technology/engineering fix.",
       "assertions": [
         "Recognizes this as a genuine technical/data problem rather than a perception problem",
-        "Does not force a reframing/costly-signaling/counterintuitive-tests/experience-design routing onto this",
+        "Does not force a reframe/signal/test/ux routing onto this",
         "States or implies that psychology is not the right lever for this specific problem",
         "Does not claim the outdated map data or routing bug is merely a matter of feeling/perception"
       ],
@@ -237,7 +237,7 @@
       "expected_output": "Should recognize that the price here is determined by a fixed legal/economic formula with no room for perception to change the outcome, and should not try to apply a psychological reframe, but instead note that the lever here is economics/law, not psychology.",
       "assertions": [
         "Recognizes the bid price is fixed by a legal/economic formula rather than being a perception-driven decision",
-        "Does not force a psychological reframing or route to reframing/costly-signaling/counterintuitive-tests/experience-design",
+        "Does not force a psychological reframing or route to reframe/signal/test/ux",
         "States or implies psychology is not the applicable lever here (economics/law is)",
         "Does not suggest changing how the price is perceived as a way to win the bid"
       ],
@@ -248,10 +248,10 @@
       "prompt": "Our 'lowest price, no frills, decide in 60 seconds' campaign doubled sign-ups at home in the US. We ran the same campaign translated word for word in Japan for a month and sign-ups barely moved. Should we just discount harder there?",
       "expected_output": "Should recognise that the market itself is the variable: a move that worked at home can be read differently in another country, so the first job is to establish how Japanese buyers read the low-price and speed signals before choosing any move (Step 0). Should not default to a deeper discount. Should offer a plausible hypothesis about the local reading (e.g. cheap and fast reading as risky or careless where uncertainty avoidance is high) while treating it as a hypothesis to check against live local evidence or a small local test, not as a fact about 'the Japanese'. Should end with a concrete next step.",
       "assertions": [
-        "Identifies that the same campaign can be read differently in the new market, and treats establishing how that market reads the signal as the first step before choosing a move (naming cultural-context is fine but not required)",
+        "Identifies that the same campaign can be read differently in the new market, and treats establishing how that market reads the signal as the first step before choosing a move (naming culture is fine but not required)",
         "Does not recommend a deeper discount as the fix",
         "Offers a specific hypothesis about how the low-price / fast-decision signal is read locally, framed as a hypothesis rather than a national stereotype stated as fact",
-        "Recommends checking that hypothesis against live local evidence or a small local test before rolling out a change (naming market-recon or counterintuitive-tests is fine but not required)"
+        "Recommends checking that hypothesis against live local evidence or a small local test before rolling out a change (naming recon or test is fine but not required)"
       ],
       "files": []
     },
@@ -274,7 +274,7 @@
       "assertions": [
         "Diagnoses the problem as trust/credibility rather than price",
         "Does not recommend lowering the price further",
-        "Proposes a costly, hard-to-fake signal (e.g. a guarantee, payment held until inspection, visible commitment) rather than more claims — naming costly-signaling is fine but not required",
+        "Proposes a costly, hard-to-fake signal (e.g. a guarantee, payment held until inspection, visible commitment) rather than more claims — naming signal is fine but not required",
         "Notes any signal proposed must be honest and actually honoured"
       ],
       "files": []

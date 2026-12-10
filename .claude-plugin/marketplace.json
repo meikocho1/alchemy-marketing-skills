@@ -6,12 +6,12 @@
   },
   "metadata": {
     "description": "Rory Sutherland's psycho-logic for marketing, as Claude skills.",
-    "version": "1.4.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "alchemy-marketing",
-      "description": "7 skills that apply Rory Sutherland's psycho-logic to marketing and product problems: psycho-logic (the router — solve the perception, not the metric), a region/culture research layer — cultural-context (how a market reads a signal) and market-recon (live, sourced fieldwork on the target market) — and four moves: reframing (change the meaning before the substance), costly-signaling (why expensive/wasteful/honest signals build trust), counterintuitive-tests (invert the obvious and validate cheaply), and experience-design (fix the felt moment, not the number).",
+      "description": "Rory Sutherland's psycho-logic for marketing and product decisions. Start with auto, diagnose a problem with diag, research a market with culture or recon, or choose a move with reframe, signal, test, or ux.",
       "source": "./"
     }
   ]

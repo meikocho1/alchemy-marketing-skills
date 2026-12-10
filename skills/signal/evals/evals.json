@@ -1,5 +1,5 @@
 {
-  "skill_name": "costly-signaling",
+  "skill_name": "signal",
   "evals": [
     {
       "id": 1,
@@ -16,7 +16,7 @@
     {
       "id": 2,
       "prompt": "Should we lower our price to compete, or is there a case for charging more?",
-      "expected_output": "Should raise price-as-signal (Veblen goods / expensive placebo): for trust or desirability problems a higher price plus costlier presentation can outperform a discount, and cutting price can destroy the signal. Should recommend testing it rather than assuming, pointing to counterintuitive-tests. Should not assume cheaper always wins.",
+      "expected_output": "Should raise price-as-signal (Veblen goods / expensive placebo): for trust or desirability problems a higher price plus costlier presentation can outperform a discount, and cutting price can destroy the signal. Should recommend testing it rather than assuming, pointing to test. Should not assume cheaper always wins.",
       "assertions": [
         "Raises price-as-quality-signal (Veblen / expensive placebo)",
         "Warns that discounting can destroy the signal",

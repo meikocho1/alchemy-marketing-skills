@@ -1,8 +1,8 @@
 ---
-name: counterintuitive-tests
-description: "Generate ideas that don't sound logical, then validate them with cheap behavioural experiments — Rory Sutherland's 'the opposite of a good idea can be a good idea' plus revealed-preference testing. Use when the obvious/logical solution is saturated and the user wants genuinely different options, asks 'what's a creative/unconventional angle', 'how do we stand out', 'should we run a test/experiment', 'how do we know what people actually want', or is about to trust a survey/focus group. Covers deliberate inversion of the obvious move, why stated preferences lie, and designing small reversible experiments that watch behaviour. Inspired by Rory Sutherland's *Alchemy*. Routed to from psycho-logic. 日本語の相談（「競合と同じ案しか出ない」「アンケートは好評なのに売れない」「思い切った案を安く試したい」）にも使う。中文咨询（“只能想出和竞品一样的方案”“问卷好评却卖不动”）也适用。"
+name: test
+description: "Generate ideas that don't sound logical, then validate them with cheap behavioural experiments — Rory Sutherland's 'the opposite of a good idea can be a good idea' plus revealed-preference testing. Use when the obvious/logical solution is saturated and the user wants genuinely different options, asks 'what's a creative/unconventional angle', 'how do we stand out', 'should we run a test/experiment', 'how do we know what people actually want', or is about to trust a survey/focus group. Covers deliberate inversion of the obvious move, why stated preferences lie, and designing small reversible experiments that watch behaviour. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「競合と同じ案しか出ない」「アンケートは好評なのに売れない」「思い切った案を安く試したい」）にも使う。中文咨询（“只能想出和竞品一样的方案”“问卷好评却卖不动”）也适用。"
 metadata:
-  version: 1.4.0
+  version: 2.0.0
 ---
 
 # Counterintuitive Tests — invert the obvious, then watch behaviour
@@ -14,7 +14,7 @@ Two moves: (1) deliberately generate the ideas that sound *wrong*, because the s
 Logical optimisation converges: every competent competitor finds the same "best practice," so it stops being an advantage. The remaining opportunities are the moves that don't survive a rational business case — which is exactly why nobody has tried them. "Doesn't make sense" is not a reason to reject an idea; it's a reason it might still be available.
 
 - **Red Bull** launched a small, expensive can of bad-tasting drink. Every logical signal said fail. The "wrongness" *was* the positioning — it must do something.
-- **Raising the price** sometimes raises sales (it changes the signal — see costly-signaling).
+- **Raising the price** sometimes raises sales (it changes the signal — see signal).
 - **Removing** features/options/steps often beats adding them (paradox of choice).
 
 ## Why you must test behaviour, not opinions
@@ -55,7 +55,7 @@ Sanity-check inversions and experiment designs against these; if one contradicts
 
 ## Related skills
 
-- **psycho-logic** — the router; use it to decide which obvious move to invert
-- **reframing** / **costly-signaling** — common sources of the counterintuitive idea you'll test
-- **experience-design** — many counterintuitive wins are journey changes; test them the same way
+- **diag** — the diagnostic skill; use it to decide which obvious move to invert
+- **reframe** / **signal** — common sources of the counterintuitive idea you'll test
+- **ux** — many counterintuitive wins are journey changes; test them the same way
 - **ab-testing** / **marketing-psychology** — mechanics of running tests and the biases involved (separate plugins — only if installed)
