@@ -4,8 +4,8 @@
 
 # Alchemy Marketing Skills
 
-**Rory Sutherland の「サイコロジック」を Claude スキル化**<br>
-エンジニアリングや経済の指標ではなく、人間の「知覚」を解く。
+**お客様の「高い」「信用できない」「待つのが不安」から、次の一手を考える。**<br>
+Rory Sutherland の『Alchemy』に着想を得た、Claude Code 用の8つのマーケティングスキルです。
 
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmeikocho1%2Falchemy-marketing-skills%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=f5b942)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
@@ -17,15 +17,77 @@
 
 ---
 
-論理的な打ち手はたいてい高くて遅く、競合も全員すでにやっています。心理的な打ち手はたいてい安くて速く、まだ誰も使っていません。これらのスキルは、Rory Sutherland が著書 [_Alchemy_](https://www.goodreads.com/book/show/55165511-alchemy) で示した流儀で Claude にマーケティング/プロダクトの問題を解かせます — **意味を変える・コストのかかるシグナルを送る・当たり前の逆を試す・体感する瞬間を作り直す**。
+予約直後に「予約できましたか？」という電話が相次いだら、折り返しを早める前に、完了画面を見直してみましょう。「予約は取れたか」「次はいつ連絡が来るか」の両方が伝わっていますか？
+
+商品やサービスをお客様がどう受け取るかに注目するのが、[_Alchemy_](https://www.goodreads.com/book/show/55165511-alchemy) の「サイコロジック」です。相談に応じて、接客の文面、施策案、効果を確かめる実験計画などを作ります。
+
+## インストール
+
+Claude Code で次のコマンドを順に実行します。
+
+```text
+/plugin marketplace add meikocho1/alchemy-marketing-skills
+/plugin install alma@alchemy-marketing-skills
+```
+
+### まずは `/alma:auto` で相談する
+
+**困っていること・守れる条件・作ってほしいもの**を伝えてください。`auto` が専門スキルを選び、回答まで作ります。相談内容がない場合は、扱っている商品や、お客様にどう行動してほしいかを先に尋ねます。
+
+**入力例**（[評価ケース `auto-1`](./skills/auto/evals/evals.json)をもとに作成）
+
+```text
+/alma:auto 予約枠を確保した直後に「予約できましたか？」という電話が多いです。翌日の正午までには担当者が連絡します。予約直後に表示するメッセージを2文で書いてください。
+```
+
+**回答例**
+
+> ご予約を承りました。明日の正午までに担当者よりご連絡いたします。
+
+この例では `ux` を使い、予約の成立と次の連絡時期を伝えます。まだ仮受付なら「ご予約を承りました」とは書かず、確定までの手順を案内します。予約が実際に記録されていない場合は、不具合の修正が先です。
+
+<details>
+<summary>インストール済みのプラグインの更新と手動インストール</summary>
+
+**すでに `alma` を使っている場合**は、ターミナルで次を実行し、Claude Code を再起動してください。`/alma:auto` などのコマンドはそのまま使えます。
+
+```sh
+claude plugin marketplace update alchemy-marketing-skills
+claude plugin update alma@alchemy-marketing-skills
+```
+
+**v1・v2 から更新する場合**は、ターミナルで次を実行し、Claude Code で `/reload-plugins` を実行してください。有効化済みのプラグインは `alma` に引き継がれます。保存済みのコマンドは先頭の `/alchemy-marketing:` を `/alma:` に置き換えてください。v1 から移行する場合は、[対応表](./CHANGELOG.md#200---2026-12-10)に沿ってスキル名も変更してください。
+
+```sh
+claude plugin marketplace update alchemy-marketing-skills
+```
+
+**手動インストール**では、`skills/` 配下のフォルダを `~/.claude/skills/` かプロジェクトの `.claude/skills/` にコピーします。`/auto` を使う場合は8個すべてをコピーしてください。個別にコピーしたスキルは `/ux` のように直接呼び出せます。
+
+</details>
 
 ## スキル一覧
 
-Claude Code では `auto` の後に相談を書くだけで、適切なスキルを選んで回答します。
+迷ったら `/alma:auto`、目的が決まっていれば `/alma:signal` のように直接指定できます。
 
-```text
-/alma:auto 予約直後に「予約できましたか？」という電話が多い。受付完了メッセージを考えて。
-```
+| こんな相談なら | スキル | 回答の例 |
+|---|---|---|
+| どの手法が合うか、選ぶところから任せたい | [**auto**](./skills/auto/SKILL.md) | 専門スキルを選び、依頼された文面や施策案を作成 |
+| 無料体験が有料契約につながらない。何が原因？ | [**diag**](./skills/diag/SKILL.md) | 考えられる原因と、見分けるためにまず確かめること |
+| 修理の内容は伝わっているのに、料金が割高に見える | [**reframe**](./skills/reframe/SKILL.md) | 買い替え費用と比較できる見積もりの文面 |
+| 無料修理の約束を本当に守るのか疑われる | [**signal**](./skills/signal/SKILL.md) | 保証の対象・請求方法に加え、修理できない場合の返金条件を明記した保証書案（返金に対応できる場合） |
+| 競合と同じ割引をやめて、逆の案を小さく試したい | [**test**](./skills/test/SKILL.md) | 比較する2案と、実際の購入行動で判断する検証計画 |
+| 予約が取れているのに、確認の電話が多い | [**ux**](./skills/ux/SKILL.md) | 予約状況と次の連絡時期がわかる完了メッセージ |
+| この広告の冗談は、別の地域でも同じ意味に伝わる？ | [**culture**](./skills/culture/SKILL.md) | 受け取り方の仮説と、現地の人に確認したい点 |
+| 台北の自転車修理店が今掲げている料金と保証を、出典付きで調べたい | [**recon**](./skills/recon/SKILL.md) | 現地語の情報源に基づく比較と、確認できなかった点（Web検索が必要） |
+
+## 仕組み
+
+各スキルの本文は英語で、すべてに**日本語の使用例**があります。`description` には英語・日本語・中国語の相談例があり、Claude はその説明をもとにスキルを選びます。自然文だけでは意図したスキルが選ばれないこともあります。
+
+地域や世代によって受け取り方が変わりそうなときは、`culture` で仮説を立て、`recon` で現地の情報と照らし合わせます。Web検索が使えない場合は、相場や競合の最新情報を確認済みとして扱わないでください。
+
+図はスキルの組み合わせ例です。矢印の順にすべてのスキルが自動実行されるわけではありません。
 
 ```mermaid
 flowchart LR
@@ -48,46 +110,7 @@ flowchart LR
     research -.->|知覚プロファイル| moves
 ```
 
-| 層 | スキル | 役割 |
-|---|---|---|
-| おまかせ | [**auto**](./skills/auto/SKILL.md) | 相談に合うスキルを選び、文面や施策案など、依頼されたものをその場で作る。 |
-| 診断 | [**diag**](./skills/diag/SKILL.md) | 顧客が何を感じているかを整理し、打ち手を選ぶ。市場が変わる場合は、先に現地での受け取られ方を確かめる。 |
-| リサーチ | [**culture**](./skills/culture/SKILL.md) | 知覚を文化で読むレンズ。シグナルを送る前に、その地域・サブカルチャーがそれをどう読むか（不確実性回避、ハイ/ローコンテクスト、信頼の所在、タブー）を確立する。 |
-| リサーチ | [**recon**](./skills/recon/SKILL.md) | 現地のライブ調査。現地語でのWebリサーチ（競合のシグナル・価格帯・信頼の源・タブー）を行い、4つの打ち手が使う「知覚プロファイル」に統合する。 |
-| 打ち手 | [**reframe**](./skills/reframe/SKILL.md) | 中身（_what it is_）より先に「意味」（_what it means_）を変える、最も安いレバー。改名・再カテゴリ化・価格やメンタルアカウンティングの言い換え・価値の演出。 |
-| 打ち手 | [**signal**](./skills/signal/SKILL.md) | なぜ高価・無駄・手間・自虐が信頼と欲求を生むのか。保証、ブランド広告費、価格＝品質シグナル、プラットフォール効果（正直な弱点）。 |
-| 打ち手 | [**test**](./skills/test/SKILL.md) | 「良いアイデアの逆もまた良いアイデアになりうる」。論理的に聞こえないアイデアを生成し、安く・元に戻せる行動実験で検証する — 人は言う通りには動かないから。 |
-| 打ち手 | [**ux**](./skills/ux/SKILL.md) | 論理的に重要な「指標」ではなく、心理的に重要な「瞬間」を直す。不確実性＞遅延、手持ち無沙汰＞占有時間、平均＜ピーク・エンド。 |
-
-各スキルの本文は英語ですが、すべてのスキルに **日本語の使用例** セクションがあります（葬儀/シニア文脈の例を含む）。description には日本語・中国語のトリガー句が入っており、3言語どの相談でも発火します。7つの専門スキルは提案を著名な理論（Kahneman、Cialdini、Byron Sharp、Maister ほか）と相互チェックし、根拠を求められれば Web 検索で出典を引きます。
-
-## インストール
-
-**プラグインとして（推奨）**
-
-```
-/plugin marketplace add meikocho1/alchemy-marketing-skills
-/plugin install alma@alchemy-marketing-skills
-```
-
-**v1・v2 から更新する場合**は、ターミナルで次を実行し、Claude Code で `/reload-plugins` を実行してください。有効化済みのプラグインは `alma` に引き継がれます。保存済みのコマンドは先頭の `/alchemy-marketing:` を `/alma:` に置き換えてください。v1 から移行する場合は、[対応表](./CHANGELOG.md#200---2026-12-10)に沿ってスキル名も変更してください。
-
-```sh
-claude plugin marketplace update alchemy-marketing-skills
-```
-
-**手動インストール**では、`skills/` 配下のフォルダを `~/.claude/skills/` かプロジェクトの `.claude/skills/` にコピーします。`/auto` を使う場合は8個すべてをコピーしてください。個別にコピーしたスキルは `/ux` のように直接呼び出せます。
-
-## 仕組み
-
-リクエストがスキルの `description` に一致すると、Claude が自動でそのスキルを読み込みます。普通のマーケティングの相談を投げれば、該当スキルが発火します。
-
-- _「商品は良いのに全然売れない」_
-- _「値下げせずに高級感を出したい」_
-- _「なぜ信頼されないのか」_
-- _「待ち時間のクレームがひどい」_
-
-信頼性を伝える施策なら `/alma:signal` のように、使いたいスキルを直接指定できます。
+7つの専門スキルには、提案を行動経済学やマーケティングの理論と照らし合わせる手順があります。根拠を確認したい場合は、相談に「出典と、まだ仮説の部分を分けてください」と添えてください。
 
 ## リポジトリ構成
 
@@ -100,23 +123,33 @@ assets/            icon.svg
 
 ## スキルの測定と最適化
 
-採点の仕組みは 2 つあり、どちらも同じ `skills/<name>/evals/evals.json` を読みます。
+**使うだけなら、ここから先の作業は不要です。** 開発時は、スキルの選択も含めて比べるなら `claude plugin eval`、専門スキルの本文を改善するなら SkillOpt を使います。どちらも `skills/<name>/evals/evals.json` を読みます。
 
 ### プラグインあり・なしの比較 — `claude plugin eval`
 
-`optimize/plugin_cases.py` は、評価ケースを [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals)（Claude Code 2.1.269 以降）用の形式に変換します。こちらはインストールした状態のプラグインを採点します。Claude は全スキルの description を見て、読み込むかどうかを自分で判断します。各ケースはプラグインなしでも実行されるので、スキルで何が良くなったかがレポートに出ます。
+リポジトリのルートで、まずは予約例に対応する `auto-1` だけを試せます。冒頭の例と違い、評価では `/alma:auto` を指定せず、自然文の相談から Claude がスキルを選ぶかも確認します。
 
-```
-python3 optimize/plugin_cases.py                                 # optimize/cases/ に出力（gitignore 済み）
-claude plugin eval . --eval-dir optimize/cases --model sonnet    # recon 以外の全スキル
-claude plugin eval . --eval-dir optimize/cases --tag reframe     # 1 スキルだけ。en / ja / zh のタグでプロンプトの言語を選べる
+1行目の [`plugin_cases.py`](./optimize/plugin_cases.py) はケースを生成するだけです。2行目の [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals)（Claude Code 2.1.269 以降）でモデルを呼び出し、プラグインあり・なしの回答を比較します。`--no-publish` はレポートの公開を止める指定です。
+
+```sh
+python3 optimize/plugin_cases.py
+claude plugin eval . --eval-dir optimize/cases --case auto-1 --runs 1 --no-publish
 ```
 
-- `Δ` は、プラグインありの点数からプラグインなしの点数を引いた値です。両方で同じ点になるケースは、スキルの効果を測れていません。
-- `fired` と `fired_any` は点数に入りません。そのケースのスキル、またはこのプラグインのいずれかのスキルが読み込まれたかを示します。
-- `auto` の振り分け先が決まっているケースでは、`routed` で想定したスキルが読み込まれたかも確認できます。
-- 既定では各ケースを条件ごとに 3 回ずつ実行するため、全件で約 800 回の実行になります。`--runs 1`、`--tag`、`--max-cost-usd` で絞れます。
-- `recon` は Web 検索が必要なので、名前を指定したときだけ生成されます。`python3 optimize/plugin_cases.py recon` を実行し、eval コマンドに `--tag recon --allow-tools WebSearch WebFetch` を足してください。
+評価ケースは全159件です。既定では Web 検索が必要な `recon` の22件を除いた137件を生成します。ケース数も実行回数も絞らない場合、**137件 × 2条件 × 3回 = 822回**の回答生成に加え、採点にもモデルを使います。`--case auto-1` を `--tag reframe` や `--tag ja`（ほかに `en`、`zh`）に替えると、スキルや言語で絞れます。費用を抑えるには `--runs 1` や `--max-cost-usd` を使ってください。
+
+**レポートの読み方**
+
+- `Δ` はプラグインありの得点から、なしの得点を引いた値です。差がゼロなら、その設問と採点基準では差が出なかったという意味です。実際の売上や問い合わせ率の変化は別途検証してください。
+- `fired` は対象スキル名、`fired_any` は8つのうちいずれかのスキル名が `Skill` ツールの呼び出しに現れたかを示します。
+- `routed` は `expected_skill` があるケースで、想定した専門スキル名が呼び出しに現れたかを示します。たとえば `auto-1` なら `alma:ux` と `ux` の両方が該当します。`auto` を経由したか、依頼どおりの回答になったかまでは判定しません。既定の比較では、これらの呼び出し指標は得点に含まれません。
+
+**`recon` を評価する場合**は、Web 検索とページ取得を許可します。生成コマンドを実行するたびに `optimize/cases/` の生成済みケースが入れ替わるため、通常の評価に戻すには引数なしで再生成してください。
+
+```sh
+python3 optimize/plugin_cases.py recon
+claude plugin eval . --eval-dir optimize/cases --tag recon --runs 1 --no-publish --allow-tools WebSearch WebFetch
+```
 
 ### スキル単体の採点と学習 — SkillOpt
 

@@ -3,6 +3,14 @@
 All notable changes to this project are documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - 2026-12-14
+
+### Fixed
+- `signal`: when recommending a guarantee, explain how customers can claim it, what recourse they have if the business fails to deliver, and what that costs the business.
+
+### Changed
+- [日本語 README](./README.ja.md): 予約後の案内を例に `/alma:auto` の入力と回答を紹介。8つのスキルの選び方と、評価を1件から試す手順、各指標で判断できる範囲を追記しました。
+
 ## [3.0.0] - 2026-12-10
 
 The Claude Code plugin is now `alma`. Use `/alma:auto` for automatic routing or call a specialist directly, for example `/alma:ux`. To migrate an existing install, refresh the marketplace and run `/reload-plugins`. Update saved commands to use the new prefix. [日本語の更新手順](./README.ja.md#インストール) · [English instructions](./README.md#install)

@@ -2,7 +2,7 @@
 name: signal
 description: "Why expensive, wasteful, effortful, or self-deprecating actions build trust and desire — Rory Sutherland on signalling. Use when the problem is credibility or desirability rather than meaning: the user asks 'why don't people trust us', 'how do we look more credible/committed/premium', 'is our guarantee/warranty worth it', 'should we spend on brand advertising', 'how do we justify a higher price', or wonders why a cheaper-looking competitor wins. Covers costly signals (advertising spend, guarantees, over-delivery), price-as-quality-signal (Veblen goods), and the Pratfall Effect (admitting a real flaw to gain trust). Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「信頼されない」「安心してもらえない」「強気な価格で売りたい」「広告費に意味はある？」）にも使う。中文咨询（“不被信任”“想以高价出售”“广告费有意义吗？”）也适用。"
 metadata:
-  version: 3.0.0
+  version: 3.0.1
 ---
 
 # Costly Signaling — trust is bought with waste
@@ -28,7 +28,7 @@ Admitting a real weakness is a costly, hard-to-fake move — so it reads as hone
 ## How to apply
 
 1. **Read your current signal.** Forget what you *say* — what do your actions cost you, and therefore prove? Cheap claims ("trusted," "premium," "#1") prove nothing.
-2. **Find a signal a liar couldn't afford.** A guarantee that would bankrupt you if the product were bad. Visible, sustained presence. Effort the customer can see. Real expertise on display.
+2. **Find a signal a liar couldn't afford.** For a guarantee, explain how customers can claim it, what remedy they can enforce if the business breaks its promise, and what that costs the business. Only propose terms the business can honour. Other signals include sustained visibility, effort the customer can see, and real expertise on display.
 3. **Consider price as a signal, not just a cost.** If trust/desire is the problem, a *higher* price plus a costlier-looking presentation can outperform a discount. Test before assuming cheaper wins.
 4. **Add one honest flaw (Pratfall).** State a real limitation plainly. It buys credibility for every true claim around it. Never invent a fake flaw — that's just another cheap claim.
 5. **Make sure the signal is honest.** A costly signal works *because* it's tied to reality (you really will honour the guarantee, you really are committed). Faking it is expensive to you and fatal when discovered.

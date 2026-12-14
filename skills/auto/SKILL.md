@@ -2,7 +2,7 @@
 name: auto
 description: "Choose and apply an Alchemy marketing skill when the user wants help deciding which approach fits a marketing or customer-experience brief. Use for requests like 'pick the right Alchemy skill', 『この販促の相談に合う手法を選んで』, or “帮我选个合适的营销方法”."
 metadata:
-  version: 3.0.0
+  version: 3.0.1
 ---
 
 # Auto
