@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- `README.md`: the `claude plugin eval` examples now pass `--no-publish`. Without it, Claude Code publishes the report to claude.ai by default when the account supports that.
+- `README.md`: added update steps for existing `alma` installs, a one-case trial run, exact case counts and what `routed` measures, matching `README.ja.md`.
+
 ## [3.0.1] - 2026-12-14
 
 ### Fixed
