@@ -2,12 +2,12 @@
 name: recon
 description: "The live fieldwork layer for psycho-logic — go look at the actual target market NOW instead of reasoning from your training-data stereotype of it. Use when a psycho-logic move needs grounding in a specific place: the user asks 'what do competitors in [region/country] actually do', 'what's the real price band / norm here', 'how do local leaders position themselves', 'research this market before we localise', 'what signals trust to buyers in X', or is about to launch/adapt in a market you haven't studied. Runs structured web research in the local language — local competitors and their signals, price bands, category conventions, review/trust sources, local terminology, taboos and regulations — and synthesises a compact perception profile the four moves consume. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag; pair with culture (the lens that tells you what to look for). 日本語・中文の相談（「現地の実態を調べて」「调研当地市场」）にも使う。"
 metadata:
-  version: 3.0.1
+  version: 3.0.2
 ---
 
 # Market Recon — go look, don't assume
 
-**culture** gives you hypotheses about how a market thinks. This skill checks them against reality by going and looking — because your model's idea of "the German funeral market" or "how Thai buyers judge premium" is a stale average, and the cheap edge is in the specifics only local sources show. Stated stereotype is as unreliable as stated preference: gather revealed, current, sourced data.
+**culture** gives you hypotheses about how a market thinks. This skill checks them against reality by going and looking — because your model's idea of "the German home-renovation market" or "how Thai buyers judge premium" is a stale average, and the cheap edge is in the specifics only local sources show. Stated stereotype is as unreliable as stated preference: gather revealed, current, sourced data.
 
 ## The principle
 
@@ -42,7 +42,7 @@ Aim each search at a lever the moves will pull:
 - 「海外(または国内の別地域)で展開したいが、現地の実態を知らない」→ 記憶や一般論で組み立てず、**現地語でWeb調査**。現地の主要プレイヤー・価格帯・保証や資格などの信頼シグナル・レビューの見られ方を集め、"知覚プロファイル" に落とす。
 - 「競合と横並びで差別化できない」→ まず**実際の競合が何をシグナルしているか**を現地情報で棚卸し。空白のポジション（誰も出していない正直な弱点開示・全部込み価格など）が見えてから reframe / signal に渡す。
 - 「現地の相場観がわからない」→ 価格の"範囲"だけでなく**見せ方**（1日あたり/総額/段階/問い合わせまで非表示）まで調べる。価格フレームは市場ごとに違う。
-- 葬儀/シニア領域：関東/関西など**地域単位で慣習と相場が違う**。地域の葬儀社の打ち出し、口コミ・紹介・寺や地域評判といった信頼の所在、遺族の不満（journey の痛点）を現地ソースで集め、ux と signal の材料にする。タブー・法規制（表示や許認可）も必ず確認。
+- 賃貸住宅：関東/関西など**地域単位で慣習と相場が違う**。初期費用の内訳と呼び方（敷金・礼金、保証金・敷引き、更新料）、地元の仲介会社の打ち出し、口コミ・紹介といった信頼の所在、借り手の不満（journey の痛点）を現地ソースで集め、ux と signal の材料にする。法規制（広告表示や許認可）も必ず確認。
 
 ## Cross-check against the canon
 

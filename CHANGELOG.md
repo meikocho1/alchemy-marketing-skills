@@ -3,9 +3,14 @@
 All notable changes to this project are documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.0.2] - 2026-12-24
+
+### Fixed
+- `ux`: progress indicators should show real progress. The skill previously allowed slightly padded progress, which contradicted the rule that signals must be honest.
 
 ### Changed
+- Specialist skills: replaced the industry examples with moving, repair, renovation, rental housing and healthcare. Two `culture` evals and one `recon` eval use the new industries too, so their scores are not comparable with 3.0.1.
+- `README.md`: no longer claims that every prompt loads the right skill, and suggests calling a skill by name when you want a specific one.
 - `README.md`: the `claude plugin eval` examples now pass `--no-publish`. Without it, Claude Code publishes the report to claude.ai by default when the account supports that.
 - `README.md`: added update steps for existing `alma` installs, a one-case trial run, exact case counts and what `routed` measures, matching `README.ja.md`.
 

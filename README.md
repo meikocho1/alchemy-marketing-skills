@@ -59,7 +59,7 @@ flowchart LR
 | Move | [**test**](./skills/test/SKILL.md) | "The opposite of a good idea can be a good idea." Generate ideas that don't sound logical, then validate them with cheap, reversible behavioural experiments — because people don't do what they say. |
 | Move | [**ux**](./skills/ux/SKILL.md) | Fix the psychologically significant moment, not the logically significant metric. Uncertainty beats delay, occupied time beats idle time, peak-end beats average. |
 
-Each skill's body is in English and includes a **日本語の使用例** (Japanese usage examples) section. Skill descriptions carry Japanese and Chinese trigger phrases, so prompts in all three languages fire the right skill. The seven specialist skills cross-check their advice against the wider canon (Kahneman, Cialdini, Byron Sharp, Maister, …) and web-search the named theory or case when you ask for evidence.
+Each skill's body is in English and includes a **日本語の使用例** (Japanese usage examples) section. Skill descriptions carry Japanese and Chinese trigger phrases, so Claude can match prompts in all three languages. A plain request does not always load the skill you expect; call it by name when you want a specific one. The seven specialist skills cross-check their advice against the wider canon (Kahneman, Cialdini, Byron Sharp, Maister, …) and web-search the named theory or case when you ask for evidence.
 
 ## Install
 

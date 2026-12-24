@@ -2,7 +2,7 @@
 name: test
 description: "Generate ideas that don't sound logical, then validate them with cheap behavioural experiments — Rory Sutherland's 'the opposite of a good idea can be a good idea' plus revealed-preference testing. Use when the obvious/logical solution is saturated and the user wants genuinely different options, asks 'what's a creative/unconventional angle', 'how do we stand out', 'should we run a test/experiment', 'how do we know what people actually want', or is about to trust a survey/focus group. Covers deliberate inversion of the obvious move, why stated preferences lie, and designing small reversible experiments that watch behaviour. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「競合と同じ案しか出ない」「アンケートは好評なのに売れない」「思い切った案を安く試したい」）にも使う。中文咨询（“只能想出和竞品一样的方案”“问卷好评却卖不动”）也适用。"
 metadata:
-  version: 3.0.1
+  version: 3.0.2
 ---
 
 # Counterintuitive Tests — invert the obvious, then watch behaviour
@@ -42,7 +42,7 @@ Surveys and focus groups capture *post-hoc rationalisations*, not causes. Nobody
 - 「競合と同じ訴求しか思いつかない」→ まず**当たり前の解**を書き出し、その**逆**を1つずつ生成（"もっと高く" "機能を減らす" "あえて遅く・丁寧に" "価格を最後まで見せない"）。安く・元に戻せる形で検証。
 - 「アンケートでは好評だったのに売れない」→ **言うこと≠やること**。アンケート（安い口先）ではなく、ランディングページや少数セグメントへのソフトローンチで**行動（購入・離脱）**を測る。
 - 「値上げしたら売れなくなりそう」→ 直感で却下せず、1セグメント・期間限定の**可逆なA/B**で行動を見る。論理ではなく結果に判断させる。
-- 葬儀/シニア領域：「分かりやすさ＝情報を増やす、が定石」→ 逆に**選択肢と情報を削る**版を作り、問い合わせ完了率で比較する。
+- 住宅リフォーム業：「分かりやすさ＝情報を増やす、が定石」→ 逆に**選択肢と情報を削る**版を作り、問い合わせ完了率で比較する。
 
 ## Cross-check against the canon
 
