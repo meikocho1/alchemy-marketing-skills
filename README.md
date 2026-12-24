@@ -59,7 +59,7 @@ flowchart LR
 | Move | [**test**](./skills/test/SKILL.md) | "The opposite of a good idea can be a good idea." Generate ideas that don't sound logical, then validate them with cheap, reversible behavioural experiments — because people don't do what they say. |
 | Move | [**ux**](./skills/ux/SKILL.md) | Fix the psychologically significant moment, not the logically significant metric. Uncertainty beats delay, occupied time beats idle time, peak-end beats average. |
 
-Each skill's body is in English and includes a **日本語の使用例** (Japanese usage examples) section. Skill descriptions carry Japanese and Chinese trigger phrases, so prompts in all three languages fire the right skill. The seven specialist skills cross-check their advice against the wider canon (Kahneman, Cialdini, Byron Sharp, Maister, …) and web-searches the named theory or case when you ask for evidence.
+Each skill's body is in English and includes a **日本語の使用例** (Japanese usage examples) section. Skill descriptions carry Japanese and Chinese trigger phrases, so prompts in all three languages fire the right skill. The seven specialist skills cross-check their advice against the wider canon (Kahneman, Cialdini, Byron Sharp, Maister, …) and web-search the named theory or case when you ask for evidence.
 
 ## Install
 
@@ -68,6 +68,13 @@ Each skill's body is in English and includes a **日本語の使用例** (Japane
 ```
 /plugin marketplace add meikocho1/alchemy-marketing-skills
 /plugin install alma@alchemy-marketing-skills
+```
+
+**Updating `alma`.** Run these in your terminal, then restart Claude Code. Your commands stay the same.
+
+```sh
+claude plugin marketplace update alchemy-marketing-skills
+claude plugin update alma@alchemy-marketing-skills
 ```
 
 **Updating from v1 or v2.** Refresh the marketplace in your terminal, then run `/reload-plugins` in Claude Code. The marketplace migrates your enabled plugin to `alma`. In saved commands, replace `/alchemy-marketing:` with `/alma:`. For v1 commands, also update the skill name using the [v2 name map](./CHANGELOG.md#200---2026-12-10).
@@ -107,16 +114,19 @@ Two harnesses read the same `skills/<name>/evals/evals.json`.
 `optimize/plugin_cases.py` turns the evals into cases for [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) (Claude Code 2.1.269 or later). This scores the plugin as installed: Claude sees every skill description and decides for itself whether to load one. Each case also runs with no plugin, so the report shows what the skills add.
 
 ```
-python3 optimize/plugin_cases.py                                 # writes optimize/cases/ (gitignored)
-claude plugin eval . --eval-dir optimize/cases --model sonnet    # every skill except recon
-claude plugin eval . --eval-dir optimize/cases --tag reframe     # one skill; the tags en / ja / zh select a prompt language
+python3 optimize/plugin_cases.py                                                    # writes optimize/cases/ (gitignored)
+claude plugin eval . --eval-dir optimize/cases --case auto-1 --runs 1 --no-publish  # start with one case
+claude plugin eval . --eval-dir optimize/cases --tag reframe --no-publish           # one skill; the tags en / ja / zh select a prompt language
+claude plugin eval . --eval-dir optimize/cases --model sonnet --no-publish          # every skill except recon
 ```
+
+`--no-publish` keeps the report on your machine. Without it, Claude Code publishes the report to claude.ai when your account supports that.
 
 - `Δ` is the score with the plugin minus the score without it. A case that scores the same in both arms is not measuring the skill.
 - `fired` and `fired_any` are unscored. They report whether the case's own skill, or any skill of this plugin, was loaded.
-- For an `auto` case with a known destination, `routed` reports whether that specialist was loaded.
-- By default each case runs three times per arm, so a full pass is about 800 agent runs. Bound it with `--runs 1`, `--tag` or `--max-cost-usd`.
-- `recon` needs web search, so it is left out unless you name it: run `python3 optimize/plugin_cases.py recon`, then add `--tag recon --allow-tools WebSearch WebFetch` to the eval command.
+- `routed` appears on cases with an `expected_skill` and reports whether that specialist was loaded. It is also unscored, and does not show whether `auto` was used on the way.
+- By default each case runs three times per arm, so a full pass over the 137 default cases is 822 agent runs, plus the grading calls. Bound it with `--runs 1`, `--tag` or `--max-cost-usd`.
+- `recon` needs web search, so it is left out unless you name it: run `python3 optimize/plugin_cases.py recon`, then add `--tag recon --allow-tools WebSearch WebFetch` to the eval command. Each run of the script replaces the generated cases, so run it again without arguments to get the default set back.
 
 ### One skill at a time — SkillOpt
 
