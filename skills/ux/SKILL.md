@@ -2,7 +2,7 @@
 name: ux
 description: "Fix the psychologically significant moment, not the logically significant metric — Rory Sutherland on experience. Use when the outcome is fine but the journey feels bad: complaints about waiting, anxiety, uncertainty, or 'it's technically fast/cheap/correct but people still hate it'; when the user asks 'how do we reduce complaints', 'how do we make waiting/onboarding/checkout feel better', 'people are anxious during X', or is about to spend big to shave a number (wait time, load time, steps) when the real pain is how the moment feels. Covers uncertainty reduction, idle vs occupied waiting, and the peak-end rule. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「待ち時間のクレームが多い」「手続きの途中で離脱される」「お客様を不安にさせている」）にも使う。中文咨询（“等待时间投诉多”“办理中途流失”“让客户感到不安”）也适用。"
 metadata:
-  version: 3.0.1
+  version: 3.0.2
 ---
 
 # Experience Design — fix the felt moment, not the metric
@@ -21,7 +21,7 @@ The number ("8 minute wait," "3 second load," "5 form fields") is not the experi
 
 - **The Uber map.** Showing the car moving toward you on a map didn't make it arrive faster — it killed the *uncertainty*. The anxiety, not the wait, was the problem. (Same insight: arrivals/departures boards, "your food is being prepared," package tracking.)
 - **The airport baggage walk.** An airport got complaints about waiting at the carousel. Instead of speeding up the bags, they routed arriving passengers on a longer walk to the carousel — so the bags were already there when people arrived. Total time up, complaints down: idle waiting became occupied walking.
-- **Progress bars and "almost there."** Showing progress (even slightly padded) makes the same wait tolerable, because it removes uncertainty and occupies attention.
+- **Progress bars and "almost there."** Showing real progress makes the same wait tolerable, because it removes uncertainty and occupies attention.
 
 ## How to apply
 
@@ -36,7 +36,7 @@ The number ("8 minute wait," "3 second load," "5 form fields") is not the experi
 - 「待ち時間のクレームが多い、人を増やすしかない？」→ 増員（高い解）の前に**不確実性の除去**。"あと何分""今どの工程か"を見せるだけで、実時間を変えずに満足度が上がる（Uberの地図と同じ）。
 - 「手続きが多くて離脱する」→ 工程数そのものより、**進捗の可視化と "受け付けました" の即時応答**。プログレスバーと節目の安心メッセージで体感が変わる。
 - 「サービス自体は良いのに記憶に残らない」→ **ピーク・エンドの法則**。途中の平均を上げるより、ひとつ強い感動の山と、良い締め（お礼・確認）を設計する。
-- 葬儀/シニア領域：「電話がつながるまで不安にさせている」→ 総待ち時間ではなく**"必ず人が出る/折り返す時刻を伝える"** で不確実性を消す。式当日も "次は何をするか" を都度伝えるだけで不安が大きく減る。
+- 引っ越し業：「電話がつながるまで不安にさせている」→ 総待ち時間ではなく**"必ず人が出る/折り返す時刻を伝える"** で不確実性を消す。作業当日も "次は何をするか" を都度伝えるだけで不安が大きく減る。
 
 ## Cross-check against the canon
 

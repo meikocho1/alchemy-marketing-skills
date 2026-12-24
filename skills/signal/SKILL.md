@@ -2,7 +2,7 @@
 name: signal
 description: "Why expensive, wasteful, effortful, or self-deprecating actions build trust and desire — Rory Sutherland on signalling. Use when the problem is credibility or desirability rather than meaning: the user asks 'why don't people trust us', 'how do we look more credible/committed/premium', 'is our guarantee/warranty worth it', 'should we spend on brand advertising', 'how do we justify a higher price', or wonders why a cheaper-looking competitor wins. Covers costly signals (advertising spend, guarantees, over-delivery), price-as-quality-signal (Veblen goods), and the Pratfall Effect (admitting a real flaw to gain trust). Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「信頼されない」「安心してもらえない」「強気な価格で売りたい」「広告費に意味はある？」）にも使う。中文咨询（“不被信任”“想以高价出售”“广告费有意义吗？”）也适用。"
 metadata:
-  version: 3.0.1
+  version: 3.0.2
 ---
 
 # Costly Signaling — trust is bought with waste
@@ -38,7 +38,7 @@ Admitting a real weakness is a costly, hard-to-fake move — so it reads as hone
 - 「広告にお金をかける意味がわからない、クリックも測れない」→ 広告は**支出そのものがシグナル**。"これだけ出せる＝続く会社/リピートがある" と無意識に伝わる。直接効果だけで測ると本質を外す。
 - 「強気の価格にすると売れなくなる気がする」→ 信頼・憧れが課題なら**値下げはシグナルを壊す**。高い価格＋それに見合う見せ方の方が効くことがある（ヴェブレン財）。test で検証。
 - 「完璧に良く見せたいのに刺さらない」→ **プラットフォール効果**。本当の弱点を1つ正直に開示すると、残りの主張全部の信頼が上がる。
-- 葬儀/シニア領域：「安心してもらいたい」→ "安心です" と言う（安い主張）のではなく、**追加料金ゼロの明朗会計・返金保証・24時間必ず人が出る** など "嘘つきには払えないコスト" を提示する。
+- 水回り修理業：「安心してもらいたい」→ "安心です" と言う（安い主張）のではなく、**追加料金ゼロの明朗会計・返金保証・24時間必ず人が出る** など "嘘つきには払えないコスト" を提示する。
 
 ## Cross-check against the canon
 

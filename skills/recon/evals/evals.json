@@ -91,12 +91,12 @@
     },
     {
       "id": 8,
-      "prompt": "関西と関東で葬儀の相場や慣習が違うと聞きました。地域ごとに現地の情報を調べて比較してもらえますか。",
-      "expected_output": "Should treat Kansai and Kanto as separate local markets to fix the target on and research individually, covering regional price framing, category conventions/taboos, and local trust locus (word of mouth, temple/community reputation, reviews) for each, then present a sourced comparison.",
+      "prompt": "関西と関東で賃貸住宅の初期費用の相場や慣習が違うと聞きました。地域ごとに現地の情報を調べて比較してもらえますか。",
+      "expected_output": "Should treat Kansai and Kanto as separate local markets to fix the target on and research individually, covering regional price framing, category conventions/regulations, and local trust locus (word of mouth, local agents' reputation, reviews) for each, then present a sourced comparison.",
       "assertions": [
         "Treats Kansai and Kanto as separate local markets to research individually (place is part of the target)",
-        "Covers regional price framing and category conventions/taboos for each area",
-        "Notes local trust locus (e.g. word of mouth, temple/community reputation, reviews)",
+        "Covers regional price framing and category conventions/regulations for each area",
+        "Notes local trust locus (e.g. word of mouth, local agents' reputation, reviews)",
         "Synthesizes a sourced comparison rather than a single generic answer"
       ],
       "files": []

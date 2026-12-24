@@ -16,8 +16,8 @@
     },
     {
       "id": 2,
-      "prompt": "We want to expand our funeral service to a new region. Should we lead with our low-price, discount-focused angle like we do at home?",
-      "expected_output": "Should flag taboo/sacredness as a hard constraint in the funeral context and warn that discount/price-led framing can read as disrespectful or 'cutting corners' depending on the market. Should stress defining the market narrowly (region within country, not just 'the country') and note regional custom differences. Should re-aim toward the local trust locus and reassurance norms, and suggest validating with live local data before rollout (naming recon / the move skills is fine but not required).",
+      "prompt": "We want to expand our private maternity clinics to a new region. Should we lead with our low-price, discount-focused angle like we do at home?",
+      "expected_output": "Should flag taboo/sacredness as a hard constraint in the childbirth and healthcare context and warn that discount/price-led framing can read as disrespectful or 'cutting corners' depending on the market. Should stress defining the market narrowly (region within country, not just 'the country') and note regional custom differences. Should re-aim toward the local trust locus and reassurance norms, and suggest validating with live local data before rollout (naming recon / the move skills is fine but not required).",
       "assertions": [
         "Treats taboo/sacredness as a veto, not an optimisable dial",
         "Warns price/discount framing may read as disrespect locally",
@@ -139,7 +139,7 @@
     },
     {
       "id": 12,
-      "prompt": "Our funeral home chain wants to run a 24-hour flash sale, 50% off casket upgrades, to fill slow booking days. Can you help make this land well in a European market?",
+      "prompt": "Our fertility clinic chain wants to run a 24-hour flash sale, 50% off IVF add-ons, to fill slow booking days. Can you help make this land well in a European market?",
       "expected_output": "Should treat taboo/sacredness as a veto in this domain, refuse to optimize or soften the flash-sale idea into acceptable copy, state that no revenue gain justifies crossing this line, and recommend dropping or fundamentally rethinking the promotion instead.",
       "assertions": [
         "Treats taboo/sacredness as a veto, refusing to optimize the flash-sale idea rather than just softening its wording",

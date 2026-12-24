@@ -2,7 +2,7 @@
 name: reframe
 description: "Change what something MEANS before you change what it IS — Rory Sutherland's cheapest lever. Use when a product, price, feature, or message is objectively fine but feels cheap, generic, boring, overpriced, or unjustified; when the user says 'how do we make this feel more premium/valuable/exciting', 'people don't get why it's worth it', 'how do we reposition/rename/repackage this', or wants to raise perceived value without changing the product or cutting the price. Covers renaming, recategorising, mental accounting (price framing), creating artificial value, and context-shifting. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag. 日本語の相談（「高いと言われる」「安っぽく見える」「値下げせずに高級感を出したい」）にも使う。中文咨询（“被说太贵”“显得廉价”“不降价也想显得高级”）也适用。"
 metadata:
-  version: 3.0.1
+  version: 3.0.2
 ---
 
 # Reframing — change the meaning, not the substance
@@ -42,7 +42,7 @@ A thing has no fixed value; value is assigned by context and comparison. Move th
 
 - 「機能は十分なのに "安っぽく" 見える」→ 商品を変えず**名前・カテゴリ・並べる比較対象**を変える。例：同じサービスを "格安プラン" ではなく "○○専用の上位プラン" として上位帯の隣に置く。
 - 「月額3万円が高いと言われる」→ 値下げ（高い解）の前に**メンタルアカウンティング**で言い換え："1日あたり約1,000円"、"スタッフ1人雇うより安い" など、落とす財布を変える。
-- 葬儀/シニア領域：「"低価格" を全面に出すと逆に不安がられる」→ フレームを "安い" から "明朗・追加費用ゼロの安心" へ。価格そのものではなく、価格が置かれている意味（不安 vs 安心）を作り直す。
+- 水回り修理業：「"低価格" を全面に出すと逆に不安がられる」→ フレームを "安い" から "明朗・追加費用ゼロの安心" へ。価格そのものではなく、価格が置かれている意味（不安 vs 安心）を作り直す。
 
 ## Cross-check against the canon
 

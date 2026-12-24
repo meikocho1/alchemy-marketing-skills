@@ -2,7 +2,7 @@
 name: culture
 description: "The perception-by-culture lens for psycho-logic — establish HOW a specific region, country, or subculture reads a signal before you send it, because perception is culturally coded and the same move can mean the opposite elsewhere. Use when adapting a product, price, message, or campaign to a new market; when the user asks 'will this work in [country/region]', 'why does this land in X but flop in Y', 'how do people here perceive Z', 'how do we localise/differentiate by region', or is about to copy a US/global playbook into another market. Covers the cultural dimensions that move Sutherland's levers — uncertainty avoidance, individualism/collectivism, status/power distance, high- vs low-context communication, mental-accounting norms, trust locus, and taboo/sacredness — and how each rewires reframe, signal, and ux. Inspired by Rory Sutherland's *Alchemy*. Routed to from diag; pair with recon for live local data. 日本語・中文の相談（「この地域で通用する？」「适合本地市场吗？」）にも使う。"
 metadata:
-  version: 3.0.1
+  version: 3.0.2
 ---
 
 # Cultural Context — perception is coded by where you are
@@ -37,8 +37,8 @@ Treat these as hypotheses about the target market — dials, not verdicts. For e
 
 - 「US で当たった訴求をそのまま日本で出したい」→ 心理は輸出できない。**高コンテクスト＋高不確実性回避**の日本では、はっきり言い切る強い断定コピーや過剰な説明が「押しつけがましい/信用できない」と読まれる。手法は同じでも中身（"高級""安心"の意味）は市場ごとに作り直す。
 - 「値下げで攻めれば地方でも勝てるはず」→ **価格の意味は非携帯**。地域や世代によって "安い＝手抜き/失礼" と読まれる。安さを出す前に、その市場での価格の読まれ方を確認。
-- 「レビュー星の数を前面に出す」→ **信頼の所在**が市場で違う。紹介・地域の評判・寺や医師の推薦が効く層に、他人のレビューは刺さらないことがある。シグナルは"その土地の信頼の源"に向ける。
-- 葬儀/シニア領域：**タブー/神聖さ**が最優先の制約。割引・カジュアル化・スピード訴求は文脈次第で不謹慎に転ぶ。さらに関東/関西で葬送慣習（骨上げ・通夜の位置づけ等）が異なるため、「日本」ではなく地域単位で知覚ルールを立ててから reframe / signal / ux に渡す。
+- 「レビュー星の数を前面に出す」→ **信頼の所在**が市場で違う。紹介・地域の評判・かかりつけ医の推薦が効く層に、他人のレビューは刺さらないことがある。シグナルは"その土地の信頼の源"に向ける。
+- 医療領域（不妊治療など）：**タブー/神聖さ**が最優先の制約。割引・カジュアル化・スピード訴求は文脈次第で不謹慎に転ぶ。治療を周囲に話せるか、誰の勧めを信じるかは地域や世代で変わりうるため、「日本」ではなく地域・世代単位で知覚ルールの仮説を立ててから reframe / signal / ux に渡す。
 
 ## Cross-check against the canon
 
